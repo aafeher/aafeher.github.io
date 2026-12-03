@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biztonságosan a netbankban – interaktív képzés</title>
-<meta name="description" content="Interaktív tudatosító képzés a biztonságos netbank-használatról: hamis oldalak, adathalász üzenetek, telefonos csalók, jelszavak, megerősítő kódok, MI-alapú csalások – gyakorlatokkal és teszttel.">
+<meta name="description" content="Interaktív tudatosító képzés a biztonságos netbank-használatról: hamis oldalak, adathalász üzenetek, telefonos csalók, jelszavak, megerősítő kódok, MI-alapú csalások – gyakorlatokkal, vizsgával és nyomtatható igazolással.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0d2461">
 <meta property="og:title" content="Biztonságosan a netbankban">
-<meta property="og:description" content="8 rövid lecke gyakorlatokkal és egy záróteszttel a biztonságos netbank-használatról.">
+<meta property="og:description" content="8 rövid lecke gyakorlatokkal, gyakorló teszttel, vizsgával és teljesítési igazolással a biztonságos netbank-használatról.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l8.5 3.2v6.4c0 5.6-3.9 9.9-8.5 11.3-4.6-1.4-8.5-5.7-8.5-11.3V5z' fill='%231f4fd6'/%3E%3Cpath d='M8.2 12.2l2.6 2.6 5-5.4' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>
@@ -201,6 +201,12 @@ code, .mono { font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Cons
 .btn-bad { background: var(--bad); color: var(--on-bad); }
 .btn-sm { min-height: 42px; padding: .4rem .95rem; font-size: .92rem; border-radius: 10px; }
 .btn-lg { min-height: 56px; padding: .8rem 1.7rem; font-size: 1.08rem; }
+/* Keskeny kijelzőn, nagy betűméretnél a gomb ne lógjon ki: kisebb belső margó, szükség esetén tördelés */
+.btn { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .btn { padding-left: .85rem; padding-right: .85rem; gap: .4rem; }
+  .btn-lg { padding-left: 1rem; padding-right: 1rem; }
+}
 .btn.chosen { box-shadow: 0 0 0 3px var(--primary) inset; }
 .btn-row { display: flex; flex-wrap: wrap; gap: .6rem; }
 
@@ -295,6 +301,9 @@ code, .mono { font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Cons
 .title-group { display: flex; align-items: center; gap: 1rem; min-width: 0; }
 .title-group h2 { margin: 0; }
 .title-group > div { min-width: 0; }
+/* Ha a cím az ikon mellett csak szó közben törve férne el (keskeny kijelző, nagy betűméret), az ikon a cím fölé kerül */
+.section-head, .lesson-head { container-type: inline-size; }
+@container (max-width: calc(11.5rem + 60px)) { .title-group { flex-direction: column; align-items: flex-start; gap: .6rem; } .title-group > div { align-self: stretch; } }
 .kicker { margin: 0 0 .1rem; font-size: .82rem; font-weight: 750; text-transform: uppercase; letter-spacing: .09em; color: var(--primary-ink); display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
 .badge-icon { width: 58px; height: 58px; border-radius: 16px; background: var(--primary-soft); color: var(--primary-ink); display: grid; place-items: center; flex: none; }
 
@@ -335,6 +344,7 @@ code, .mono { font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Cons
 .toc-grid a.is-done .toc-status { color: var(--ok-ink); font-weight: 650; }
 .toc-grid a.toc-test { background: var(--primary-soft); border-color: transparent; }
 .toc-grid a.toc-test .toc-num { background: var(--primary); color: var(--on-primary); }
+.toc-grid a.toc-test.is-done .toc-num { background: var(--ok); color: var(--on-ok); }
 
 /* =========================================================
    7. Leckék
@@ -605,6 +615,122 @@ code, .mono { font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Cons
 .review-links a:hover { border-color: var(--primary); }
 
 /* =========================================================
+   10/b. Vizsga: lépések, nyilatkozat, vizsgalap, igazolás
+   ========================================================= */
+.exam-area { margin: 2.6rem 0 0; scroll-margin-top: 90px; }
+/* 2×2 lépés; ha két oszlop nem fér ki (keskeny kijelző vagy nagy betűméret), egymás alatt */
+.flow { list-style: none; margin: 1.2rem 0 1.4rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(13rem, 40%)), 1fr)); gap: .75rem; }
+.flow a { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: .75rem; row-gap: .05rem; align-items: center; height: 100%; padding: .8rem .9rem; border: 2px solid var(--border); border-radius: 16px; background: var(--surface-2); color: var(--text); text-decoration: none; transition: border-color .2s, transform .2s; }
+.flow a:hover { border-color: var(--primary); transform: translateY(-2px); }
+.flow-num { grid-row: span 2; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; font-weight: 850; background: var(--surface-3); color: var(--muted); }
+.flow-num .ico { width: 1.1em; height: 1.1em; }
+.flow-title { font-weight: 750; line-height: 1.3; }
+.flow-state { font-size: .85rem; line-height: 1.35; color: var(--muted); }
+.flow .is-locked a { border-style: dashed; }
+.flow .is-current a { border-color: var(--primary); background: var(--primary-soft); }
+.flow .is-current .flow-num { background: var(--primary); color: var(--on-primary); }
+.flow .is-current .flow-state { color: var(--primary-ink); font-weight: 650; }
+.flow .is-done a { border-color: color-mix(in srgb, var(--ok) 55%, var(--border)); }
+.flow .is-done .flow-num { background: var(--ok); color: var(--on-ok); }
+.flow .is-done .flow-state { color: var(--ok-ink); font-weight: 650; }
+
+.lock-note { display: flex; gap: .85rem; align-items: flex-start; margin: 0 0 1.3rem; padding: 1rem 1.15rem; border: 2px dashed var(--warn-border); border-radius: 16px; background: var(--warn-soft); }
+.lock-note > .ico { color: var(--warn); width: 1.5em; height: 1.5em; margin-top: .1rem; }
+.lock-note > div { min-width: 0; }
+.lock-note p { margin: 0 0 .4rem; }
+.lock-note p:last-child { margin: 0; }
+.lock-note .review-links { margin: .3rem 0 0; }
+
+.decl-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.decl-form fieldset[disabled] { opacity: .55; }
+.decl-form fieldset[disabled] .check, .decl-form fieldset[disabled] .check input { cursor: not-allowed; }
+.decl-name { max-width: 560px; margin: 0 0 1.3rem; }
+.decl-lead { margin: 0 0 .7rem; font-weight: 700; }
+.decl-list { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+.decl-list .check > span { min-width: 0; }
+.check.invalid { border-color: var(--warn); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warn) 22%, transparent); }
+.input[aria-invalid="true"] { border-color: var(--bad); }
+.decl-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem; }
+.form-error { margin: 0 0 1rem; }
+
+.signed { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: start; padding: 1.15rem 1.25rem; border: 2px solid color-mix(in srgb, var(--ok) 40%, transparent); border-radius: 18px; background: var(--ok-soft); }
+.signed-ico { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--ok); color: var(--on-ok); }
+.signed-ico .ico { width: 26px; height: 26px; stroke-width: 3; }
+.signed h3 { margin: .2rem 0 .35rem; color: var(--ok-ink); }
+.signed p { margin: 0 0 .7rem; }
+.signed details { margin: 0 0 1rem; }
+.signed summary { cursor: pointer; font-weight: 700; color: var(--ok-ink); }
+.signed ol { margin: .5rem 0 0; padding-left: 1.3rem; display: grid; gap: .35rem; }
+@media (max-width: 560px) { .signed { grid-template-columns: minmax(0, 1fr); } }
+
+.exam-head { display: flex; flex-wrap: wrap; gap: .5rem; }
+.exam-head .pill { min-width: 0; overflow-wrap: anywhere; }
+.exam-head .ico { color: var(--primary); }
+.last-attempt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem 1rem; margin: 0 0 1.3rem; padding: .85rem 1.05rem; border: 1px solid var(--border); border-left: 6px solid var(--muted); border-radius: 14px; background: var(--surface-2); }
+.last-attempt.ok { border-left-color: var(--ok); }
+.last-attempt.bad { border-left-color: var(--bad); }
+.last-attempt p { margin: 0; flex: 1 1 260px; min-width: 0; }
+.bar-main, .bar-confirm { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .7rem; width: 100%; }
+.bar-main p, .bar-confirm p { flex: 1 1 200px; min-width: 0; }
+.clock { font-variant-numeric: tabular-nums; }
+.result-meta { color: var(--muted); font-size: .93rem; }
+
+/* Teljesítési igazolás – papírszerű, ezért sötét módban is világos */
+.cert-wrap { margin: 1.3rem 0 1.1rem; }
+.cert { --c-navy: #0d2461; --c-gold: #a8842c; --c-ink: #1b2333; --c-muted: #566178; position: relative; overflow: hidden; padding: 10px; border-radius: 10px; background: #fff; color: var(--c-ink); box-shadow: var(--shadow); line-height: 1.5; text-align: center; }
+.cert-frame { height: 100%; padding: 5px; border: 2px solid var(--c-navy); }
+.cert-inner { display: flex; flex-direction: column; align-items: center; height: 100%; padding: clamp(18px, 4vw, 40px) clamp(14px, 4vw, 40px); border: 1px solid var(--c-gold); background: radial-gradient(ellipse at 50% 0%, #eef3ff 0%, rgba(238, 243, 255, 0) 58%), #fff; }
+.cert-inner > * { flex-shrink: 0; }
+.cert-seal { width: clamp(78px, 14vw, 104px); height: auto; margin: 0 0 .6rem; }
+.cert-kicker { margin: 0; font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-muted); }
+.cert .cert-title { margin: .35rem 0 0; font-family: Georgia, Cambria, "Times New Roman", serif; font-size: clamp(1.45rem, 4.4vw, 2.3rem); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c-navy); -webkit-hyphens: manual; hyphens: manual; }
+.cert-rule { position: relative; width: min(260px, 70%); height: 1px; margin: .8rem auto 1rem; background: linear-gradient(90deg, transparent, var(--c-gold), transparent); }
+.cert-rule span { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; background: var(--c-gold); transform: translate(-50%, -50%) rotate(45deg); }
+.cert-lead { margin: 0; font-family: Georgia, Cambria, "Times New Roman", serif; font-style: italic; color: var(--c-muted); }
+.cert-name { max-width: 100%; margin: .25rem 0 .8rem; padding: 0 .6em .3rem; border-bottom: 1px solid var(--c-gold); font-family: Georgia, Cambria, "Times New Roman", serif; font-size: clamp(1.6rem, 5vw, 2.5rem); font-weight: 700; line-height: 1.2; color: var(--c-navy); overflow-wrap: anywhere; }
+.cert-name.is-long { font-size: clamp(1.35rem, 4vw, 1.9rem); }
+.cert.is-sample .cert-name { color: #8a93a6; font-weight: 400; font-style: italic; }
+.cert-text { max-width: 54ch; margin: 0 auto 1.2rem; font-size: .98rem; }
+.cert-facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr); gap: .6rem; width: 100%; margin: 0 0 1.2rem; }
+.cert-facts > div { padding: .55rem .5rem; border: 1px solid #e3d6ad; border-radius: 10px; background: #fdfaf1; }
+.cert-facts dt { overflow-wrap: anywhere; font-size: .68rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: #6b5a2a; }
+.cert-facts dd { margin: .1rem 0 0; font-size: 1rem; font-weight: 750; color: var(--c-navy); }
+.cert-topics { width: 100%; margin: 0 0 1.2rem; text-align: left; }
+.cert-topics-h { margin: 0 0 .45rem; font-size: .7rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; text-align: center; color: var(--c-muted); }
+.cert-topics ol { margin: 0; padding: 0 0 0 1.4rem; columns: 2; column-gap: 1.8rem; font-size: .86rem; }
+.cert-topics li { break-inside: avoid; margin-bottom: .15rem; }
+.cert-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; width: 100%; margin-top: auto; padding-top: .6rem; text-align: left; }
+.cert-id { min-width: 0; }
+.cert-id span { display: block; font-size: .68rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--c-muted); }
+.cert-id strong { font-family: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace; font-size: .95rem; letter-spacing: .03em; color: var(--c-navy); overflow-wrap: anywhere; }
+.cert-id small { display: block; font-size: .76rem; color: var(--c-muted); }
+.cert-sign { flex: 0 1 230px; padding-top: 2.2rem; font-size: .78rem; text-align: center; color: var(--c-muted); }
+.cert-sign span { display: block; margin-bottom: .3rem; border-top: 1px solid var(--c-ink); }
+.cert-note { margin: 1rem 0 0; font-size: .72rem; line-height: 1.4; color: var(--c-muted); }
+.cert.is-sample::after { content: "MINTA"; position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(3.5rem, 15vw, 8rem); font-weight: 900; letter-spacing: .12em; color: rgba(192, 38, 45, .13); transform: rotate(-24deg); pointer-events: none; }
+@media (max-width: 560px) {
+  .cert { padding: 6px; }
+  .cert-facts { grid-template-columns: minmax(0, 1fr); }
+  .cert-topics ol { columns: 1; }
+  .cert-foot { flex-direction: column; align-items: stretch; }
+  .cert-sign { flex-basis: auto; }
+}
+.cert-hint { color: var(--muted); font-size: .93rem; margin: .9rem 0 0; }
+
+/* Igazolás ellenőrzése */
+.verify { margin-top: 1.6rem; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-2); }
+.verify summary { display: flex; align-items: center; gap: .6rem; padding: .95rem 1.1rem; font-weight: 700; cursor: pointer; list-style: none; border-radius: 16px; }
+.verify summary::-webkit-details-marker { display: none; }
+.verify summary .ico { flex: none; color: var(--primary); }
+.verify summary > span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.verify summary::after { content: ""; width: .6rem; height: .6rem; margin-left: auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s; flex: none; }
+.verify[open] summary::after { transform: rotate(-135deg); }
+.verify-body { padding: 0 1.1rem 1.15rem; }
+.verify-body > p { color: var(--muted); font-size: .95rem; }
+.verify-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: .9rem; margin: 0 0 1rem; }
+select.input { cursor: pointer; }
+
+/* =========================================================
    11. Lábléc, felugrók, technológiai leírás
    ========================================================= */
 .site-footer { margin-top: 4rem; background: var(--surface); border-top: 1px solid var(--border); padding: 2.6rem 16px 3rem; }
@@ -646,27 +772,28 @@ dialog.tech[open] { animation: dlg .3s ease; }
 .stack { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0 !important; }
 .stack li { padding: .2rem .7rem; border-radius: 8px; background: var(--primary-soft); color: var(--primary-ink); font-size: .88rem; font-weight: 650; }
 .timeline { list-style: none; padding: 0 !important; margin: 0 0 1rem; display: grid; gap: 0 !important; }
-.timeline li { position: relative; padding: 0 0 1.1rem 2.4rem; }
-.timeline li::before { content: ""; position: absolute; left: .62rem; top: 1.6rem; bottom: 0; width: 2px; background: var(--border); }
-.timeline li:last-child::before { display: none; }
+.timeline > li { position: relative; padding: 0 0 1.1rem 2.4rem; }
+.timeline > li::before { content: ""; position: absolute; left: .62rem; top: 1.6rem; bottom: 0; width: 2px; background: var(--border); }
+.timeline > li:last-child::before { display: none; }
+.timeline ul { margin: .45rem 0 0; padding-left: 1.2rem; list-style: disc; }
+.timeline ul li { margin-bottom: .3rem; }
 .timeline .tl-dot { position: absolute; left: 0; top: .2rem; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; font-size: .75rem; font-weight: 850; }
-.timeline .tl-dot.todo-dot { background: var(--surface-3); color: var(--muted); }
-.timeline strong { display: block; }
+.timeline > li > strong { display: block; }
 .prompt-box { position: relative; margin: .5rem 0 1rem; }
 .prompt-box pre { margin: 0; white-space: pre-wrap; word-break: break-word; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.1rem; padding-top: 2.9rem; font-family: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace; font-size: .86rem; line-height: 1.6; }
 .prompt-box .btn { position: absolute; top: .5rem; right: .5rem; }
 .prompt-box .label { position: absolute; top: .85rem; left: 1.1rem; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.todo { display: inline-block; border: 2px dashed var(--warn); color: var(--warn-ink); background: var(--warn-soft); border-radius: 8px; padding: 0 .5rem; font-weight: 650; font-size: .92em; }
 
 /* =========================================================
    12. Nyomtatás
    ========================================================= */
 #print-root { display: none; }
+@page { size: A4 portrait; margin: 12mm; }
 @media print {
-  :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --muted: #333; --border: #bbb; }
-  html { font-size: 11pt; }
+  :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --muted: #333; --border: #bbb; color-scheme: light !important; }
+  html { font-size: 11pt; background: #fff; }
   body { background: #fff; color: #000; }
-  .toolbar, .hero-art, .hero-actions, .tts-btn, .lesson-foot, .exercise, #to-top, #toast, .site-footer .footer-actions, .quiz-bar, dialog, .skip-link, .toc { display: none !important; }
+  .toolbar, .hero-art, .hero-actions, .tts-btn, .lesson-foot, .exercise, #to-top, #toast, .site-footer .footer-actions, .quiz-bar, dialog, .skip-link, .toc, .exam-area { display: none !important; }
   .hero { background: #fff !important; color: #000; padding: 0 0 1rem; }
   .hero .eyebrow, .chips li { border-color: #999; background: #fff; }
   .hero h1 em { color: #000; background: none; -webkit-text-fill-color: #000; }
@@ -674,10 +801,66 @@ dialog.tech[open] { animation: dlg .3s ease; }
   .card { box-shadow: none; border: 1px solid #bbb; }
   .lesson { break-inside: auto; }
   .dd, .tip, .keybox, .steps li, .rules li { break-inside: avoid; }
-  body.print-card-only > *:not(#print-root) { display: none !important; }
-  body.print-card-only #print-root { display: block !important; padding: 0; }
+  body.print-root-only > *:not(#print-root) { display: none !important; }
+  body.print-root-only #print-root { display: block !important; padding: 0; }
   #print-root .ecard { max-width: 12cm; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Igazolás: pontosan egy A4-es oldal */
+  #print-root .cert { height: 272mm; padding: 0; border-radius: 0; box-shadow: none; font-size: 11pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #print-root .cert-inner { padding: 14mm 14mm 9mm; }
+  #print-root .cert-seal { width: 34mm; margin-bottom: 6mm; }
+  #print-root .cert-kicker { font-size: 8.5pt; }
+  #print-root .cert .cert-title { font-size: 25pt; }
+  #print-root .cert-rule { margin: 7mm auto 8mm; }
+  #print-root .cert-lead { font-size: 12pt; }
+  #print-root .cert-name { font-size: 28pt; margin: 3mm 0 7mm; }
+  #print-root .cert-name.is-long { font-size: 21pt; margin-bottom: 6mm; }
+  #print-root .cert-text { font-size: 12pt; margin-bottom: 10mm; }
+  #print-root .cert-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr); gap: 4mm; margin-bottom: 10mm; }
+  #print-root .cert-facts > div { padding: 3mm 2mm; }
+  #print-root .cert-facts dt { font-size: 7.5pt; }
+  #print-root .cert-facts dd { font-size: 11.5pt; white-space: nowrap; }
+  #print-root .cert-topics { margin-bottom: 4mm; }
+  #print-root .cert-topics-h { font-size: 7.5pt; margin-bottom: 2.5mm; }
+  #print-root .cert-topics ol { columns: 2; column-gap: 8mm; font-size: 9.5pt; }
+  #print-root .cert-topics li { margin-bottom: 1mm; }
+  #print-root .cert-foot { flex-direction: row; flex-wrap: nowrap; align-items: flex-end; }
+  #print-root .cert-sign { flex: 0 0 62mm; padding-top: 14mm; font-size: 8.5pt; }
+  #print-root .cert-id strong { font-size: 10.5pt; }
+  #print-root .cert-note { font-size: 7.5pt; margin-top: 4mm; }
+  #print-root .cert + .sheet { break-before: page; }
 }
+
+/* Eredménylap (csak nyomtatásban jelenik meg) */
+.sheet { color: #111; background: #fff; font-size: 9.2pt; line-height: 1.36; text-align: left; }
+.sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6mm; margin-bottom: 3.5mm; padding-bottom: 2.5mm; border-bottom: 2px solid #0d2461; }
+.sheet-kicker { margin: 0; font-size: 8pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #555; }
+.sheet h1 { margin: .5mm 0 0; font-size: 15pt; line-height: 1.2; color: #0d2461; }
+.sheet-verdict { flex: none; padding: 2mm 4mm; border: 2px solid; border-radius: 3mm; font-weight: 800; letter-spacing: .06em; white-space: nowrap; }
+.sheet-verdict.ok { color: #0f5a2c; }
+.sheet-verdict.bad { color: #8c1a1f; }
+.sheet-meta { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); gap: .6mm 4mm; margin: 0 0 3.5mm; }
+.sheet-meta dt { font-weight: 700; color: #444; }
+.sheet-meta dd { margin: 0; }
+.sheet-meta .wide { grid-column: 2 / -1; }
+.sheet-table { width: 100%; margin: 0 0 4mm; border-collapse: collapse; }
+.sheet-table { font-size: 8.6pt; line-height: 1.3; }
+.sheet-table th, .sheet-table td { padding: .9mm 2mm; border: 1px solid #bbb; text-align: left; vertical-align: top; }
+.sheet-table th { background: #eef2fa; font-size: 8.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet-table tr { break-inside: avoid; }
+.sheet-table p { margin: 0; }
+.sheet-table .st { font-size: 6.6pt; line-height: 1.25; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #555; }
+.sheet-table .sa { margin-top: .3mm; font-style: italic; color: #333; }
+.sheet-table td.ok, .sheet-table td.bad { font-weight: 700; white-space: nowrap; }
+.sheet-table td.ok { color: #0f5a2c; }
+.sheet-table td.bad { color: #8c1a1f; }
+.sheet-decl { font-size: 8.2pt; line-height: 1.32; }
+.sheet-decl h2 { margin: 0 0 1mm; font-size: 11pt; color: #0d2461; }
+.sheet-decl p { margin: 0 0 1mm; }
+.sheet-decl ol { margin: 0; padding-left: 6mm; }
+.sheet-decl li { margin-bottom: .2mm; }
+.sheet-sign { display: flex; gap: 20mm; margin-top: 10mm; break-inside: avoid; }
+.sheet-sign div { flex: 1; padding-top: 1.5mm; border-top: 1px solid #111; font-size: 8.5pt; text-align: center; color: #444; }
+.sheet-foot { margin: 3mm 0 0; font-size: 7pt; color: #666; }
 
 /* A rácsok elemei ne nőhessenek a tárolójuknál szélesebbre (hosszú szavak, webcímek) */
 .quiz-list, .opts, .facts, .howto, .url-list, .checklist, .steps, .flag-list, .code-stage, .ecard-form, .checks, .choices, .dd ul, .ecard ol { grid-template-columns: minmax(0, 1fr); }
@@ -758,6 +941,9 @@ dialog.tech[open] { animation: dlg .3s ease; }
   <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="M8.4 14.4L7 22.5l5-2.8 5 2.8-1.4-8.1"/><path d="M9.6 9l1.7 1.7 3.2-3.3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-exam" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="18" rx="2"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 13.5l2.3 2.3 4.7-4.8"/></symbol>
 </svg>
 
 <header class="toolbar">
@@ -784,16 +970,16 @@ dialog.tech[open] { animation: dlg .3s ease; }
       <div>
         <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg> Interaktív tudatosító képzés</p>
         <h1 id="hero-title">Biztonságosan<br>a <em>netbankban</em></h1>
-        <p class="lead">Hogyan ismerje fel a csalókat, és hogyan védje meg a pénzét? Nyolc rövid, gyakorlatias lecke — a végén egy rövid teszttel.</p>
+        <p class="lead">Hogyan ismerje fel a csalókat, és hogyan védje meg a pénzét? Nyolc rövid, gyakorlatias lecke — a végén vizsgával és nyomtatható igazolással.</p>
         <ul class="chips" aria-label="A képzés jellemzői">
           <li><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg> 8 lecke</li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Gyakorlatokkal</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-quiz"/></svg> 8 kérdéses teszt</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> Kb. 20 perc</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg> Vizsga és igazolás</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> Kb. 30 perc</li>
         </ul>
         <div class="hero-actions">
           <a class="btn btn-lg btn-hero" href="#bevezeto">Kezdjük! <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
-          <a class="btn btn-lg btn-ghost" href="#teszt">Ugrás a tesztre</a>
+          <a class="btn btn-lg btn-ghost" href="#vizsgarend">Vizsga és igazolás</a>
         </div>
       </div>
       <svg class="hero-art" viewBox="0 0 360 320" aria-hidden="true" focusable="false">
@@ -862,9 +1048,10 @@ dialog.tech[open] { animation: dlg .3s ease; }
           <li><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span>Nyolc rövid lecke következik. Mindegyik egy gyakorlattal zárul.</span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Ha végzett egy leckével, kattintson a „Megértettem, tovább” gombra. Az oldal megjegyzi, hol tart.</span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-speaker"/></svg><span>A jobb felső sarokban nagyobbra állíthatja a betűket (A+), és sötét módra is válthat. A leckéket a „Felolvasás” gombbal fel is olvastathatja.</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-quiz"/></svg><span>A végén egy 8 kérdéses teszttel ellenőrizheti a tudását.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-quiz"/></svg><span>A végén egy 8 kérdéses gyakorló teszttel ellenőrizheti a tudását.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg><span>Végül nyilatkozik arról, hogy megismerte a szabályokat, majd vizsgát tesz. Sikeres vizsga után kinyomtathatja a teljesítési igazolását.</span></li>
         </ul>
-        <p class="privacy no-tts"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span>Az oldal semmilyen adatot nem küld el, és nem követi Önt. A gyakorlatokban beírt szöveg az Ön gépén marad. A példákban szereplő „Példa Bank”, valamint a nevek, címek és telefonszámok kitaláltak.</span></p>
+        <p class="privacy no-tts"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span>Az oldal semmilyen adatot nem küld el, és nem követi Önt. A gyakorlatokban beírt szöveg és a vizsgához megadott neve csak az Ön gépén marad. A példákban szereplő „Példa Bank”, valamint a nevek, címek és telefonszámok kitaláltak.</span></p>
       </div>
     </section>
 
@@ -880,7 +1067,8 @@ dialog.tech[open] { animation: dlg .3s ease; }
         <li><a href="#lecke-6" data-toc="6"><span class="toc-num">6</span><span class="toc-title">Csalás mesterséges intelligenciával</span><span class="toc-status">Még hátravan</span></a></li>
         <li><a href="#lecke-7" data-toc="7"><span class="toc-num">7</span><span class="toc-title">Biztonságos eszköz</span><span class="toc-status">Még hátravan</span></a></li>
         <li><a href="#lecke-8" data-toc="8"><span class="toc-num">8</span><span class="toc-title">Figyelés és vészhelyzet</span><span class="toc-status">Még hátravan</span></a></li>
-        <li><a href="#teszt" class="toc-test"><span class="toc-num"><svg class="ico" aria-hidden="true"><use href="#i-quiz"/></svg></span><span class="toc-title">Záróteszt</span><span class="toc-status" id="toc-test-status">8 kérdés</span></a></li>
+        <li><a href="#teszt" class="toc-test"><span class="toc-num"><svg class="ico" aria-hidden="true"><use href="#i-quiz"/></svg></span><span class="toc-title">Gyakorló teszt</span><span class="toc-status" id="toc-test-status">8 kérdés</span></a></li>
+        <li><a href="#vizsgarend" class="toc-test"><span class="toc-num"><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg></span><span class="toc-title">Vizsga és igazolás</span><span class="toc-status" id="toc-exam-status">A leckék után</span></a></li>
       </ol>
     </nav>
 
@@ -1386,12 +1574,12 @@ dialog.tech[open] { animation: dlg .3s ease; }
         <div class="title-group">
           <div class="badge-icon" aria-hidden="true"><svg class="ico ico-lg"><use href="#i-quiz"/></svg></div>
           <div>
-            <p class="kicker">Záróteszt</p>
+            <p class="kicker">Gyakorló teszt</p>
             <h2 id="teszt-cim">Ellenőrizze a tudását!</h2>
           </div>
         </div>
       </div>
-      <p>8 kérdés — minden leckéből egy. Jelölje meg kérdésenként a helyesnek gondolt választ, majd kattintson a <strong>Kiértékelés</strong> gombra. A sikeres teszthez legalább 6 helyes válasz kell. A válaszok sorrendje minden kitöltéskor változik.</p>
+      <p>8 kérdés — minden leckéből egy. Ez gyakorló teszt: akárhányszor kitöltheti, minden kérdésnél magyarázatot kap, és nem számít bele a vizsgába. Jelölje meg kérdésenként a helyesnek gondolt választ, majd kattintson a <strong>Kiértékelés</strong> gombra. A sikeres teszthez legalább 6 helyes válasz kell. A válaszok sorrendje minden kitöltéskor változik.</p>
       <form id="quiz-form" novalidate>
         <ol class="quiz-list" id="quiz-list"></ol>
         <div class="quiz-bar" id="quiz-bar">
@@ -1400,6 +1588,143 @@ dialog.tech[open] { animation: dlg .3s ease; }
         </div>
       </form>
       <div class="quiz-result" id="quiz-result" tabindex="-1" hidden></div>
+    </section>
+
+    <!-- ============== VIZSGA ÉS IGAZOLÁS – ÁTTEKINTÉS ============== -->
+    <section class="card exam-area" id="vizsgarend" aria-labelledby="vizsgarend-cim">
+      <div class="section-head">
+        <div class="title-group">
+          <div class="badge-icon" aria-hidden="true"><svg class="ico ico-lg"><use href="#i-award"/></svg></div>
+          <div>
+            <p class="kicker">Lezárás</p>
+            <h2 id="vizsgarend-cim">Vizsga és teljesítési igazolás</h2>
+          </div>
+        </div>
+      </div>
+      <p>A képzés elvégzését teljesítési igazolással bizonyíthatja. Ehhez az alábbi négy lépést kell sorban teljesítenie — mindegyik csak az előző után nyílik meg. A vizsga előtt érdemes kitölteni a gyakorló tesztet.</p>
+      <ol class="flow" id="flow" aria-label="A vizsga lépései"></ol>
+      <p class="privacy"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span>A nevét, a nyilatkozatát és a vizsgaeredményét az oldal csak ezen a gépen, ebben a böngészőben tárolja — senkinek nem küldi el. A lap alján lévő „Haladás törlése” gombbal bármikor törölheti.</span></p>
+    </section>
+
+    <!-- ============== 2. LÉPÉS: NYILATKOZAT ============== -->
+    <section class="card exam-area" id="nyilatkozat" aria-labelledby="nyilatkozat-cim">
+      <div class="section-head">
+        <div class="title-group">
+          <div class="badge-icon" aria-hidden="true"><svg class="ico ico-lg"><use href="#i-pen"/></svg></div>
+          <div>
+            <p class="kicker">2. lépés</p>
+            <h2 id="nyilatkozat-cim">Nyilatkozat</h2>
+          </div>
+        </div>
+      </div>
+      <p>A vizsga előtt nyilatkoznia kell arról, hogy megismerte a képzés anyagát és a biztonsági szabályokat. <strong>Minden pont elfogadása kötelező — nyilatkozat nélkül a vizsga nem indítható.</strong> A 8 szabályt az <a href="#osszefoglalo">Összefoglalásban</a> újra átnézheti.</p>
+      <div class="lock-note" id="decl-lock" hidden></div>
+      <form class="decl-form" id="decl-form" novalidate>
+        <fieldset id="decl-fields">
+          <legend class="sr-only">Nyilatkozat a képzés anyagának megismeréséről</legend>
+          <div class="field decl-name">
+            <label for="decl-name">Teljes neve</label>
+            <input class="input" id="decl-name" type="text" autocomplete="name" maxlength="80" aria-describedby="decl-name-hint" placeholder="pl. Kovács Anna">
+            <span class="hint" id="decl-name-hint">Vezeték- és keresztnevét írja be — ez a név kerül az igazolásra.</span>
+          </div>
+          <p class="decl-lead">Alulírott kijelentem, hogy:</p>
+          <ul class="decl-list" id="decl-list"></ul>
+          <p class="feedback bad form-error" id="decl-error" role="alert" hidden></p>
+          <div class="decl-bar">
+            <span class="pill" id="decl-count" aria-live="polite">Elfogadva: 0 / 6</span>
+            <button type="submit" class="btn btn-primary btn-lg"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Nyilatkozom</button>
+          </div>
+        </fieldset>
+      </form>
+      <div class="signed" id="decl-signed" hidden></div>
+    </section>
+
+    <!-- ============== 3. LÉPÉS: VIZSGA ============== -->
+    <section class="card exam-area" id="vizsga" aria-labelledby="vizsga-cim">
+      <div class="section-head">
+        <div class="title-group">
+          <div class="badge-icon" aria-hidden="true"><svg class="ico ico-lg"><use href="#i-exam"/></svg></div>
+          <div>
+            <p class="kicker">3. lépés</p>
+            <h2 id="vizsga-cim">Vizsga</h2>
+          </div>
+        </div>
+        <div class="exam-head" id="exam-head"></div>
+      </div>
+      <div class="lock-note" id="exam-lock" hidden></div>
+      <div id="exam-intro" hidden>
+        <ul class="howto">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span><strong>8 kérdés, minden leckéből egy.</strong> A kérdéseket az oldal minden vizsgánál véletlenszerűen választja ki egy 24 kérdéses kérdésbankból — ezek mások, mint a gyakorló teszt kérdései.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>A sikeres vizsgához legalább 6 helyes válasz kell</strong> (75%).</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span><strong>Nincs időkorlát</strong> — nyugodtan gondolja át a válaszait. Az eltelt időt az eredménylap rögzíti.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-eye-off"/></svg><span>Vizsga közben nincs visszajelzés. A beadás után látja, melyik kérdésre válaszolt hibásan, és melyik leckét érdemes átnéznie. A helyes válaszokat a vizsga nem mutatja meg.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg><span>Ha nem sikerül, újra próbálkozhat — ilyenkor új kérdéseket kap.</span></li>
+        </ul>
+        <div id="exam-last" hidden></div>
+        <button type="button" class="btn btn-primary btn-lg" id="exam-start"><svg class="ico" aria-hidden="true"><use href="#i-exam"/></svg><span>Vizsga indítása</span></button>
+      </div>
+      <form id="exam-form" novalidate hidden>
+        <ol class="quiz-list" id="exam-list"></ol>
+        <div class="quiz-bar" id="exam-bar">
+          <div class="bar-main" id="exam-bar-main">
+            <p id="exam-status" role="status" aria-live="polite">Megválaszolva: 0 / 8</p>
+            <span class="pill clock" title="Eltelt idő"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span class="sr-only">Eltelt idő: </span><span id="exam-clock">00:00</span></span>
+            <button type="submit" class="btn btn-primary btn-lg" id="exam-submit"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Vizsga beadása</button>
+          </div>
+          <div class="bar-confirm" id="exam-confirm" hidden>
+            <p><strong>Beadja a vizsgát?</strong> A beadás után a válaszai már nem módosíthatók.</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="exam-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Igen, beadom</button>
+              <button type="button" class="btn btn-secondary" id="exam-no">Még átnézem</button>
+            </div>
+          </div>
+        </div>
+      </form>
+      <div class="quiz-result" id="exam-result" tabindex="-1" hidden></div>
+    </section>
+
+    <!-- ============== 4. LÉPÉS: TELJESÍTÉSI IGAZOLÁS ============== -->
+    <section class="card exam-area" id="igazolas" aria-labelledby="igazolas-cim">
+      <div class="section-head">
+        <div class="title-group">
+          <div class="badge-icon" aria-hidden="true"><svg class="ico ico-lg"><use href="#i-award"/></svg></div>
+          <div>
+            <p class="kicker">4. lépés</p>
+            <h2 id="igazolas-cim">Teljesítési igazolás</h2>
+          </div>
+        </div>
+      </div>
+      <p id="cert-lead"></p>
+      <div class="cert-wrap" id="cert-view"></div>
+      <div id="cert-actions" hidden>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-lg" data-print-cert="cert"><svg class="ico" aria-hidden="true"><use href="#i-print"/></svg>Igazolás nyomtatása</button>
+          <button type="button" class="btn btn-secondary btn-lg" data-print-cert="all"><svg class="ico" aria-hidden="true"><use href="#i-print"/></svg>Igazolás és eredménylap</button>
+        </div>
+        <p class="cert-hint"><strong>Tipp:</strong> a nyomtatási ablakban a „Mentés PDF-ként” lehetőséget választva elektronikusan is elmentheti, és e-mailben elküldheti. A legszebb eredményhez kapcsolja ki a „Fejléc és lábléc” beállítást. Az igazolás a képzés elvégzését igazolja, nem hivatalos okirat.</p>
+      </div>
+      <details class="verify" id="verify">
+        <summary><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span>Igazolás ellenőrzése (például oktatónak, szervezőnek)</span></summary>
+        <div class="verify-body">
+          <p>Írja be az igazoláson szereplő nevet, eredményt és azonosítót. Az oldal újraszámolja az azonosítót, és megmutatja, egyeznek-e az adatok. Így kiszűrhető az elírás és az utólagos átírás.</p>
+          <form id="verify-form" novalidate>
+            <div class="verify-grid">
+              <div class="field"><label for="v-name">Név az igazoláson</label><input class="input" id="v-name" type="text" autocomplete="off"></div>
+              <div class="field"><label for="v-score">Vizsgaeredmény</label>
+                <select class="input" id="v-score">
+                  <option value="">Válasszon…</option>
+                  <option value="8">8 / 8</option>
+                  <option value="7">7 / 8</option>
+                  <option value="6">6 / 8</option>
+                </select>
+              </div>
+              <div class="field"><label for="v-id">Azonosító</label><input class="input mono" id="v-id" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="NB-ÉÉÉÉHHNN-XXXX-XXXX"></div>
+            </div>
+            <button type="submit" class="btn btn-secondary"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Ellenőrzés</button>
+            <p class="feedback" id="verify-out" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </details>
     </section>
   </div>
 </main>
@@ -1441,9 +1766,9 @@ dialog.tech[open] { animation: dlg .3s ease; }
     <dl class="spec">
       <dt>AI szolgáltatás</dt><dd>Anthropic Claude — <strong>Claude Code</strong> (ügynök alapú, parancssori fejlesztőeszköz)</dd>
       <dt>Modell</dt><dd><strong>Claude Opus 5.5</strong> <span class="mono">(claude-opus-5-5)</span></dd>
-      <dt>Készült</dt><dd>2026. november 22.</dd>
+      <dt>Készült</dt><dd>2026. november 22. · bővítve: 2026. december 3. (vizsga, nyilatkozat, igazolás)</dd>
       <dt>Formátum</dt><dd>Egyetlen önálló HTML-fájl (HTML5 + CSS3 + natív JavaScript), külső függőség nélkül · <span id="tech-size">–</span></dd>
-      <dt>Terjedelem</dt><dd>8 lecke · 8 interaktív gyakorlat · 8 kérdéses, kiértékelő teszt</dd>
+      <dt>Terjedelem</dt><dd>8 lecke · 8 interaktív gyakorlat · 8 kérdéses gyakorló teszt · kötelező nyilatkozat · 8 kérdéses vizsga 24 kérdéses kérdésbankból · nyomtatható teljesítési igazolás és eredménylap</dd>
       <dt>Célcsoport</dt><dd>Idősebb, a technológiában kevésbé járatos netbank-felhasználók (és mindenki más)</dd>
     </dl>
 
@@ -1463,6 +1788,14 @@ dialog.tech[open] { animation: dlg .3s ease; }
         <li><strong>Interaktivitás:</strong> a „csinálva tanulás” jobban rögzül, mint a puszta olvasás, ezért minden lecke gyakorlattal zárul.</li>
         <li><strong>Kitalált „Példa Bank”:</strong> a példák valósághűek, de nem utánoznak valódi márkát, és nem vezetnek valódi oldalra.</li>
       </ul>
+      <h4>A vizsga és az igazolás (2. prompt)</h4>
+      <ul>
+        <li><strong>Sorrendre kényszerített folyamat:</strong> leckék → nyilatkozat → vizsga → igazolás. Minden lépés csak az előző után nyílik meg. A zárolt lépés nem tűnik el: látszik, és pontosan megmondja, mi hiányzik még (például melyik lecke). Így a kényszer nem válik frusztrálóvá.</li>
+        <li><strong>Kötelező nyilatkozat a vizsga előtt:</strong> a résztvevő a nevével és hat pont egyenkénti bejelölésével nyilatkozik. Kijelenti, hogy megismerte a leckéket és a 8 szabályt, tudomásul veszi a bankja és munkahelyi eszköznél a munkáltatója biztonsági szabályzatait, és önállóan vizsgázik. Nincs „mindet elfogadom” gomb. Nyilatkozat nélkül a vizsga nem indítható, és a nyilatkozat időpontja az igazolásra és az eredménylapra is rákerül.</li>
+        <li><strong>A gyakorló teszt és a vizsga külön van:</strong> a gyakorló teszt tanít, mert minden válasznál azonnal magyarázatot ad. A vizsga mér. 24 kérdéses bankból leckénként egy véletlen kérdést kap a vizsgázó, és vizsga közben nincs visszajelzés. A helyes válaszokat a vizsga utólag sem mutatja meg, csak azt, melyik leckét érdemes átnézni. Így az újrapróbálkozáshoz valódi tudás kell, nem a válaszok megjegyzése.</li>
+        <li><strong>Nincs időkorlát:</strong> az időnyomás éppen a csalók eszköze, és az idősebb célcsoportot is feleslegesen terhelné. Az eltelt időt csak rögzítjük.</li>
+        <li><strong>Bizonyítás szerver nélkül:</strong> az oldal továbbra sem küld el semmit. A bizonyíték egy A4-es, nyomtatható (PDF-be is menthető) teljesítési igazolás és egy részletes eredménylap, ellenőrizhető azonosítóval.</li>
+      </ul>
     </section>
 
     <section id="t-nehez" aria-labelledby="t-nehez-h">
@@ -1476,6 +1809,9 @@ dialog.tech[open] { animation: dlg .3s ease; }
         <li><strong>A teszt felépítése:</strong> pontosan annyi kérdés, ahány téma (8), hihető rossz válaszokkal, magyarázattal és visszautalással a megfelelő leckére; a válaszok sorrendje kitöltésenként keveredik.</li>
         <li><strong>Nyomtatás:</strong> a vészhelyzeti kártya önálló kinyomtatása a teljes oldal helyett.</li>
         <li><strong>Telefonos nézet:</strong> az egymásba ágyazott dobozok (lecke → gyakorlat → válaszkártya) kis kijelzőn túl keskenyre szorították a szöveget. Ezt csak a képernyőképeken lehetett észrevenni, és a javítási körben oldottuk meg.</li>
+        <li><strong>Bizonyítás szerver nélkül:</strong> egy önálló HTML-fájl nem tud központilag nyilvántartott, hiteles igazolást kiállítani. Megoldás: az igazolás azonosítója a névből, a vizsga napjából és az eredményből képzett ellenőrzőkód, amelyet az oldal „Igazolás ellenőrzése” része újraszámol. Ez kiszűri az elírást és a kézi átírást. Mivel azonban a számítás módja az oldalban van, nem helyettesíti a központi nyilvántartást — ha erre szükség van, a szervező az eredménylapokat gyűjtheti be.</li>
+        <li><strong>Kikényszerítés, de türelmesen:</strong> a lépések sorrendjét a böngészőben tárolt állapot alapján kell betartatni, úgy, hogy az oldal újratöltése után is megmaradjon, a „Haladás törlése” pedig mindent alaphelyzetbe állítson. Vizsga közbeni kilépéskor az oldal figyelmeztet, hogy a megkezdett vizsga elvész.</li>
+        <li><strong>A4-es nyomtatás:</strong> az igazolásnak pontosan egy oldalt kell kitöltenie, sötét módban is fehér papírra kell kerülnie, a weboldal többi része nélkül. Kérésre második oldalként az eredménylap is kinyomtatható, a nyomtatás idejére pedig a dokumentum címe is megváltozik, így PDF-be mentéskor beszédes fájlnév jön létre.</li>
       </ul>
     </section>
 
@@ -1487,18 +1823,28 @@ dialog.tech[open] { animation: dlg .3s ease; }
         <li><span class="tl-dot">3</span><strong>Automatikus önellenőrzés</strong>A modell fej nélküli (headless) Chrome böngészőben megnyitotta az oldalt, automatikusan végigkattintotta mind a 8 gyakorlatot és a tesztet (JavaScript-hiba: 0), majd képernyőképeken átnézte az asztali és a mobil nézetet világos és sötét témában, valamint a nyomtatási nézetet.</li>
         <li><span class="tl-dot">4</span><strong>1. javítási kör: képernyőképek alapján</strong>Telefonon kisebb belső margók, hogy a szöveg ne szoruljon keskeny oszlopba; a kiválasztott válaszgomb válasz után is jól látható maradjon; szélesebb telefonkeret a gyakorlatokban; élő hívásidő-számláló a hívásszimulátorban; tördelési finomítások.</li>
         <li><span class="tl-dot">5</span><strong>2. javítási kör: szélsőséges kijelzőméretek</strong>Automatikus mérés 320, 390 és 768 képpont széles kijelzőn, normál és legnagyobb betűmérettel. A kilógó elemeket (tesztválaszok jelölése, hosszú szavak, rögzített oszlopszélességek) javítottuk, így vízszintes görgetés sehol nem keletkezik.</li>
-        <li><span class="tl-dot">6</span><strong>Emberi átnézés és további javítási körök</strong>nem volt további javítási kör</li>
+        <li><span class="tl-dot">6</span><strong>Bővítés a 2. prompt alapján: vizsga, nyilatkozat, igazolás</strong>A modell először felmérte, mi hiányzik a meglévő oldalból. Hiányzott a bizonyítás lehetősége, és nem volt valódi vizsga (csak önellenőrző teszt) és kötelező nyilatkozat sem. Ezeket ugyanabba a fájlba építette be: sorrendre kényszerített lépések, nyilatkozat, 24 kérdéses vizsga-kérdésbank, A4-es igazolás és eredménylap, ellenőrzőkód és ellenőrző űrlap. A technológiai leírást is frissítette.</li>
+        <li><span class="tl-dot">7</span><strong>Automatikus tesztelés és javítás</strong>A modell fej nélküli Chrome-ban végigjátszotta a teljes folyamatot: zárolt állapotok, hiányos nyilatkozat, sikertelen és sikeres vizsga, oldal-újratöltés, ellenőrző űrlap, haladás törlése. A nyomtatási nézetből PDF-et készített, és ellenőrizte, hogy az igazolás pontosan egy A4-es oldal. Képernyőképeken átnézte a telefonos és asztali nézetet, világos és sötét témában. Ennek alapján a következőket javította:
+          <ul>
+            <li>A „Haladás törlése” a biztonsági ellenőrzőlistát nem törölte teljesen: a pipák törlése közben az oldal újra elmentette őket. A sorrend javításával a törlés már mindenre kiterjed.</li>
+            <li>Az eredménylap két oldalra csúszott. Tömörebb elrendezés után a legrosszabb esetben (a leghosszabb kérdések és válaszok, 80 karakteres név) is pontosan egy A4-es oldal.</li>
+            <li>Nagyon hosszú névnél a pecsét összezsugorodott, és az igazolás alja túlzsúfolódott. Most a pecsét mérete rögzített, a hosszú név kisebb betűvel jelenik meg, és az igazolás így is egy oldal marad.</li>
+            <li>Sötét témában nyomtatva a lap margója sötét lett. A nyomtatás most mindig világos, fehér papírra készül.</li>
+            <li>Telefonon, legnagyobb betűmérettel néhány gomb és az „Igazolás ellenőrzése” fejléce kilógott a képernyőről. A gyakorló teszt „Kiértékelés” gombjánál ez a hiba már az első változatban is megvolt, csak most derült ki. A címek pedig az ikon mellett szó közben törtek meg. A gombok most szükség esetén keskenyebbek, és ha a cím nem fér el, az ikon a cím fölé kerül.</li>
+            <li>Ha a böngészőben tárolt adat megsérül, az korábban a teljes oldal működését leállíthatta. Most az oldal ilyenkor egyszerűen alaphelyzetből indul.</li>
+            <li>A négy lépés áttekintője széles kijelzőn 3 + 1 elrendezésben jelent meg. Most 2 × 2, keskeny kijelzőn pedig egymás alatt.</li>
+          </ul></li>
       </ol>
-      <p><strong>Összesítve (az MI oldaláról):</strong> 1 prompt → 1 teljes generálás → automatikus böngészős tesztelés → 2 javítási kör.</p>
+      <p><strong>Összesítve (az MI oldaláról):</strong> 2 prompt (2 iteráció) → 1 teljes generálás + 1 bővítés → automatikus böngészős tesztelés minden kör után → 3 javítási kör (2 az első változatnál, 1 a bővítésnél).</p>
     </section>
 
     <section id="t-prompt" aria-labelledby="t-prompt-h">
       <h3 id="t-prompt-h"><span class="n">4</span>Milyen promptokat használtunk?</h3>
       <p><strong>1. Modellválasztás</strong> (Claude Code parancs): <span class="mono">/model</span> → <span class="mono">Opus 5.5</span></p>
-      <p><strong>2. A fő prompt, szó szerint:</strong></p>
+      <p><strong>2. Az első (fő) prompt, szó szerint:</strong></p>
       <div class="prompt-box">
-        <span class="label">Prompt</span>
-        <button type="button" class="btn btn-secondary btn-sm" id="copy-prompt"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>Másolás</button>
+        <span class="label">1. prompt</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-copy="prompt-text"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>Másolás</button>
 <pre id="prompt-text">Készíts interaktív tudatosító képzést biztonságos netbank használat témában az nke/mi-es-kibervedelm/index.html fájlba.
 Elvárások:
 - Kizárólag ebben az egy fájlban dolgozz.
@@ -1514,8 +1860,18 @@ Elvárások:
   - Ezekből amit tudsz, töltsd ki előre!
 Kérem a tartalomra, kinézetre és működésre is tökéletes, igényes html fájlt!</pre>
       </div>
-      <p><strong>3. További promptok:</strong> Nem volt további prompt.</p>
-      <p>A modell a fenti prompt alapján önállóan döntött a leckék témáiról és számáról, a gyakorlatok típusáról, a tesztkérdésekről és a megjelenésről.</p>
+      <p><strong>3. A második prompt (bővítés: igazolás, vizsga, nyilatkozat), szó szerint:</strong></p>
+      <div class="prompt-box">
+        <span class="label">2. prompt</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-copy="prompt2-text"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>Másolás</button>
+<pre id="prompt2-text">Egészítsük ki az index.html fájlt az alábbi feltétel szerint, ha még nem felel meg naki teljeskörűen:
+- Legyen lehetőség a tudatosítás elvégzésének bizonyítására: például teljesítményigazolás és eredmény nyomtatására
+- Legyen vizsga
+- Az oldal kényszerítse ki a felhasználót, hogy nyilatkozzon, hogy megismerte a témát és szabályzatokat, stb.
+Mindenképpen maradjunk az egyetlen index.html fájlon belül.
+Ezzel a prompttal pótoljuk a "Hány iteráció volt?" és a "Milyen promptokat használtunk?" részt a Technológiai leírás részben.</pre>
+      </div>
+      <p>A modell a fenti promptok alapján önállóan döntött a leckék témáiról és számáról, a gyakorlatok típusáról, a teszt- és vizsgakérdésekről, a nyilatkozat pontjairól, az igazolás tartalmáról és a megjelenésről.</p>
     </section>
 
     <section id="t-ai" aria-labelledby="t-ai-h">
@@ -1535,14 +1891,15 @@ Kérem a tartalomra, kinézetre és működésre is tökéletes, igényes html f
     <section id="t-tech" aria-labelledby="t-tech-h">
       <h3 id="t-tech-h"><span class="n">6</span>Megvalósítás röviden</h3>
       <ul class="stack" aria-label="Felhasznált technológiák">
-        <li>HTML5</li><li>CSS3</li><li>Natív JavaScript</li><li>Inline SVG</li><li>&lt;dialog&gt;</li><li>Web Speech API</li><li>localStorage</li><li>Nyomtatási CSS</li>
+        <li>HTML5</li><li>CSS3</li><li>Natív JavaScript</li><li>Inline SVG</li><li>&lt;dialog&gt;</li><li>Web Speech API</li><li>localStorage</li><li>Nyomtatási CSS (A4)</li>
       </ul>
       <ul>
         <li><strong>HTML5:</strong> szemantikus szerkezet (header, main, article, fieldset), natív <span class="mono">&lt;dialog&gt;</span> elem ehhez a rejtett leíráshoz.</li>
         <li><strong>CSS3:</strong> CSS-változók a színekhez és az állítható betűmérethez; világos és sötét téma (rendszerbeállítás szerint vagy kézzel); reszponzív rácsok telefonra és asztali gépre; nyomtatási stílus; a mozgáscsökkentési beállítás tiszteletben tartása.</li>
         <li><strong>JavaScript (keretrendszer nélkül):</strong> 8 gyakorlat — webcím-felismerő, SMS-elemző, hívásszimulátor, jelszóerősség-mérő, kódolvasó, MI-csalás felismerő, eszköz-ellenőrzőlista, vészhelyzetikártya-készítő —, valamint a kevert sorrendű, kiértékelő teszt.</li>
+        <li><strong>Vizsga és igazolás:</strong> négylépéses, egymásra épülő folyamat (leckék → nyilatkozat → vizsga → igazolás); 24 kérdéses vizsgabank, leckénként véletlen kérdéssel és kevert válaszsorrenddel; az igazolás és az eredménylap nyomtatáskor egyedül kerül papírra (A4, 12 mm-es margó). Az igazolás azonosítója 40 bites ellenőrzőkód (FNV-1a hasítás, MurmurHash3-keverő, Crockford-féle Base32 kódolás).</li>
         <li><strong>Web Speech API:</strong> a leckék felolvasása magyar hanggal, ha a böngésző ismeri.</li>
-        <li><strong>localStorage:</strong> a haladás, a betűméret és a téma megjegyzése — kizárólag az olvasó saját böngészőjében.</li>
+        <li><strong>localStorage:</strong> a haladás, a nyilatkozat, a vizsgaeredmények, a betűméret és a téma megjegyzése — kizárólag az olvasó saját böngészőjében.</li>
         <li><strong>Akadálymentesség:</strong> billentyűzettel teljesen kezelhető, látható fókusz, képernyőolvasónak szóló élő visszajelzések, legalább 44–48 képpontos kattintási felületek, nagy kontraszt.</li>
       </ul>
     </section>
@@ -1620,10 +1977,26 @@ Kérem a tartalomra, kinézetre és működésre is tökéletes, igényes html f
   fInc.addEventListener('click', function () { if (si < SCALES.length - 1) { si++; applyScale(true); } });
   applyScale(false);
 
+  /* ---------- Nyomtatás: csak a #print-root tartalma kerül papírra ---------- */
+  var printRoot = $('#print-root'), titleBeforePrint = null;
+  function printOnly(html, title) {
+    printRoot.innerHTML = html;
+    doc.body.classList.add('print-root-only');
+    if (title) { titleBeforePrint = doc.title; doc.title = title; }
+    window.print();
+  }
+  window.addEventListener('afterprint', function () {
+    doc.body.classList.remove('print-root-only');
+    printRoot.innerHTML = '';
+    if (titleBeforePrint !== null) { doc.title = titleBeforePrint; titleBeforePrint = null; }
+  });
+
   /* ---------- Haladás ---------- */
   var TOTAL = 8;
+  var afterProgress = null; /* a vizsga modul ide kapcsolódik be */
   var done = {};
-  (store.get('done', []) || []).forEach(function (n) { if (n >= 1 && n <= TOTAL) done[n] = true; });
+  var savedDone = store.get('done', []);
+  (Array.isArray(savedDone) ? savedDone : []).forEach(function (n) { if (n >= 1 && n <= TOTAL) done[n] = true; });
   function doneCount() { return Object.keys(done).length; }
   function renderProgress() {
     var n = doneCount();
@@ -1643,6 +2016,7 @@ Kérem a tartalomra, kinézetre és működésre is tökéletes, igényes html f
         ? (k < TOTAL ? 'Elvégezve — tovább a következő leckére' : 'Elvégezve — tovább az összefoglalóhoz')
         : 'Megértettem, tovább';
     });
+    if (afterProgress) afterProgress();
   }
   function goTo(el) {
     el.scrollIntoView({ behavior: smooth(), block: 'start' });
@@ -1658,7 +2032,7 @@ Kérem a tartalomra, kinézetre és működésre is tökéletes, igényes html f
       store.set('done', Object.keys(done).map(Number));
       renderProgress();
       if (!was) {
-        toast(doneCount() === TOTAL ? 'Gratulálunk! Mind a 8 leckét elvégezte. Jöhet a teszt!' : 'Szép munka! ' + doneCount() + '/8 lecke kész.');
+        toast(doneCount() === TOTAL ? 'Gratulálunk! Mind a 8 leckét elvégezte. Jöhet a gyakorló teszt, majd a vizsga!' : 'Szép munka! ' + doneCount() + '/8 lecke kész.');
       }
       goTo(k < TOTAL ? $('#lecke-' + (k + 1)) : $('#osszefoglalo'));
     });
@@ -2109,7 +2483,8 @@ Kérem a tartalomra, kinézetre és működésre is tökéletes, igényes html f
   /* ---------- 7. gyakorlat: eszköz-ellenőrzőlista ---------- */
   (function checklist() {
     var boxes = $$('#checklist input');
-    var saved = store.get('checks', []) || [];
+    var saved = store.get('checks', []);
+    if (!Array.isArray(saved)) saved = [];
     boxes.forEach(function (b) { b.checked = saved.indexOf(+b.value) !== -1; });
     function update() {
       var on = boxes.filter(function (b) { return b.checked; });
@@ -2149,19 +2524,11 @@ Kérem a tartalomra, kinézetre és működésre is tökéletes, igényes html f
       $('#ec-helper-row').hidden = !v;
       $('#ec-helper-out').textContent = v;
     });
-    var printRoot = $('#print-root');
     $('#ec-print').addEventListener('click', function () {
-      printRoot.innerHTML = '';
       var clone = $('#ecard').cloneNode(true);
       clone.removeAttribute('id');
       $$('[id]', clone).forEach(function (el) { el.removeAttribute('id'); });
-      printRoot.appendChild(clone);
-      doc.body.classList.add('print-card-only');
-      window.print();
-    });
-    window.addEventListener('afterprint', function () {
-      doc.body.classList.remove('print-card-only');
-      printRoot.innerHTML = '';
+      printOnly(clone.outerHTML);
     });
   })();
 
@@ -2322,7 +2689,7 @@ Kérem a tartalomra, kinézetre és működésre is tökéletes, igényes html f
         '</div>' +
         '<div class="btn-row" style="margin-top:1.4rem">' +
           '<button type="button" class="btn btn-primary" id="quiz-retry">' + icon('i-refresh') + 'Újra kitöltöm</button>' +
-          '<a class="btn btn-secondary" href="#tartalom">Vissza a tartalomhoz</a>' +
+          '<a class="btn btn-secondary" href="#vizsgarend">Tovább a vizsgához ' + icon('i-arrow') + '</a>' +
         '</div>';
       result.hidden = false;
       $('#quiz-bar').hidden = true;
@@ -2345,6 +2712,604 @@ Kérem a tartalomra, kinézetre és működésre is tökéletes, igényes html f
     };
     render();
     renderBest();
+  })();
+
+  /* =========================================================
+     Vizsga: leckék → nyilatkozat → vizsga → teljesítési igazolás
+     ========================================================= */
+  var LESSON_TITLES = [
+    'Biztonságos belépés a netbankba',
+    'Gyanús üzenetek (e-mail, SMS, csevegő)',
+    'Telefonos csalók és „segítő” alkalmazások',
+    'Jelszó és PIN-kód',
+    'Megerősítő kód és jóváhagyás',
+    'Csalás mesterséges intelligenciával',
+    'Biztonságos eszköz, biztonságos környezet',
+    'Számlafigyelés és teendők csalás esetén'
+  ];
+  var DECL_V = 1;
+  var DECL = [
+    'a képzés mind a 8 leckéjét figyelmesen elolvastam, és megismertem a bennük bemutatott csalási módszereket;',
+    'megismertem és megértettem a biztonságos netbank-használat 8 szabályát, és vállalom, hogy betartom őket;',
+    'tudomásul veszem: a bank soha nem kéri el a jelszavamat, a PIN-kódomat, a megerősítő kódot vagy a kártyaadataimat — ezeket senkinek nem adom ki;',
+    'tudomásul veszem, hogy a bankom szerződési feltételei és biztonsági előírásai — munkahelyi eszköz használatakor a munkáltatóm informatikai biztonsági szabályzata is — rám nézve kötelezőek, és vállalom, hogy megismerem és betartom őket;',
+    'csalás gyanújakor azonnal értesítem a bankomat a hivatalos elérhetőségén, és szükség esetén feljelentést teszek;',
+    'a vizsgát önállóan, más segítsége nélkül teszem le.'
+  ];
+  var EXAM_PASS = 6;
+  /* Vizsga-kérdésbank: leckénként 3 kérdés (eltérnek a gyakorló teszttől); az első válasz a helyes */
+  var EXAM = [
+    { l: 1, q: 'A keresőben rákeres a bankja nevére. Az első találat mellett „Szponzorált” felirat áll. Mit tesz?',
+      a: ['Nem kattintok rá; a bankot a hivatalos alkalmazásból vagy az elmentett könyvjelzőből nyitom meg.',
+          'Rákattintok, mert a legelső találat biztosan a bank oldala.',
+          'Rákattintok, és ha lakat van a címsorban, nyugodtan belépek.',
+          'Rákattintok, de csak a jelszavamat írom be, a kódot nem.'] },
+    { l: 1, q: 'A Példa Bank címe peldabank.hu. Melyik webcím vezet a bank valódi oldalára?',
+      a: ['https://netbank.peldabank.hu/belepes',
+          'https://peldabank.hu.ugyfelkapu-belepes.com/netbank',
+          'https://www.pe1dabank.hu/belepes',
+          'https://peldabank-biztonsag.info/belepes'] },
+    { l: 1, q: 'Mit jelent a lakat ikon a böngésző címsorában?',
+      a: ['Csak azt, hogy a kapcsolat titkosított — azt nem, hogy az oldal valódi.',
+          'Azt, hogy az oldalt a bank ellenőrizte és jóváhagyta.',
+          'Azt, hogy az oldalon biztonságosan megadhatom a jelszavamat.',
+          'Azt, hogy az oldalon nem lehet vírus.'] },
+    { l: 2, q: 'SMS-t kap egy futárcég nevében: a csomagja kézbesítéséhez fizessen be 490 Ft-ot a linken. Csomagot nem vár. Mi ez valószínűleg?',
+      a: ['Adathalász üzenet: a cél a kártyaadataim megszerzése, ezért nem kattintok.',
+          'Valódi értesítés, hiszen ilyen kis összegért senki nem csal.',
+          'Valódi, ha az üzenet hibátlan magyarsággal íródott.',
+          'Biztosan valódi, ha szerepel benne a futárcég neve.'] },
+    { l: 2, q: 'Hibátlan, udvarias e-mailt kap a bankja logójával. Adategyeztetést kér egy linken. Mit gondol?',
+      a: ['A hibátlan szöveg és a logó nem bizonyíték; a bank linken nem kér adategyeztetést, ezért nem kattintok.',
+          'Biztosan valódi, mert nincs benne helyesírási hiba.',
+          'Valódi, mert a bank logója is szerepel benne.',
+          'Válaszolok az e-mailre, és megkérdezem, valódi-e.'] },
+    { l: 2, q: 'Bizonytalan abban, hogy egy banki üzenet valódi-e. Hogyan ellenőrizze biztonságosan?',
+      a: ['Belépek a megszokott módon (alkalmazás vagy könyvjelző), vagy a kártyám hátoldalán lévő számon hívom a bankot.',
+          'Felhívom az üzenetben megadott telefonszámot.',
+          'Rákattintok a linkre, és megnézem, hogyan néz ki az oldal.',
+          'Visszaírok a feladónak, és megkérdezem, kicsoda.'] },
+    { l: 3, q: 'Egy „banki biztonsági munkatárs” azt kéri telefonon, hogy telepítse az AnyDesk nevű alkalmazást, mert így „megvédheti” a számláját. Mit tesz?',
+      a: ['Nem telepítem; leteszem, és a kártyám hátoldalán lévő számon felhívom a bankot.',
+          'Telepítem, hiszen a bank munkatársa kéri.',
+          'Telepítem, de közben figyelem, mit csinál a képernyőn.',
+          'Inkább megadom neki a netbank-jelszavamat, hogy ne kelljen semmit telepítenem.'] },
+    { l: 3, q: 'Egy hívó kérésére már telepített egy alkalmazást, és most gyanút fogott. Mi a helyes lépés?',
+      a: ['Kikapcsolom a készüléken az internetet (vagy a készüléket), és egy másik telefonról azonnal hívom a bankot.',
+          'Megvárom, amíg a hívó befejezi, amit elkezdett.',
+          'Nem teszek semmit, hiszen az alkalmazás ingyenes volt.',
+          'Visszahívom a hívót, és megkérdezem, mi történt.'] },
+    { l: 3, q: 'Egy „rendőrségi nyomozó” azt mondja telefonon, hogy a bankjában csalók dolgoznak, ezért vegye fel a pénzét, és adja át egy futárnak megőrzésre. Mi a helyes?',
+      a: ['Leteszem — a rendőrség soha nem kér pénzt megőrzésre —, majd a 112-t vagy a bankomat hívom.',
+          'Felveszem a pénzt, hiszen a rendőrség kéri.',
+          'Inkább átutalom a pénzt a megadott számlára, mert az biztonságosabb, mint a készpénz.',
+          'Megkérdezem a nevét, és ha bemutatkozik, megteszem, amit kér.'] },
+    { l: 4, q: 'Melyik a legerősebb jelszó a felsoroltak közül?',
+      a: ['Esernyő-Szilvás-Lámpa-Kedd',
+          'Kati1955',
+          'Napsugar2024!',
+          '123456789'] },
+    { l: 4, q: 'Hol tartsa a bankkártyája PIN-kódját?',
+      a: ['Fejben; ha mégis leírom, otthon, elzárva, a kártyától külön.',
+          'A kártya hátoldalára írva, hogy mindig kéznél legyen.',
+          'A pénztárcámban, egy cetlin, a kártya mellett.',
+          'A telefonomban, egy „PIN” nevű üzenetben elmentve.'] },
+    { l: 4, q: 'Egy webáruházból, ahol vásárolt, ellopták a felhasználók jelszavait. Ugyanezt a jelszót használja a netbankhoz is. Mi a teendő?',
+      a: ['Azonnal megváltoztatom a netbank jelszavát egy új, csak ott használt jelszóra.',
+          'Semmi, a netbank egy másik cég, oda nem tudnak belépni vele.',
+          'Elég, ha a webáruházban változtatok jelszót.',
+          'Megvárom, hogy a bank értesítsen, ha baj van.'] },
+    { l: 5, q: 'SMS-kódot kap a bankjától ezzel a szöveggel: „Új eszköz regisztrálása a netbankhoz.” Ön nem regisztrál semmit, de egy telefonáló kéri a kódot. Mit tesz?',
+      a: ['Senkinek nem adom meg, leteszem, és szólok a banknak: valaki át akarja venni a netbankomat.',
+          'Megadom, mert az SMS valóban a bankomtól jött.',
+          'Megadom, ha a hívó tudja a nevemet és a számlaszámomat.',
+          'Beírom a netbankba, hogy lássam, mi történik.'] },
+    { l: 5, q: 'A banki alkalmazás váratlanul jóváhagyást kér egy 150 000 Ft-os utaláshoz, amelyet nem Ön indított. Mit tesz?',
+      a: ['Elutasítom, és azonnal hívom a bankot a hivatalos számán.',
+          'Jóváhagyom, hogy abbamaradjon az értesítés.',
+          'Jóváhagyom, és majd később visszakérem a pénzt.',
+          'Nem foglalkozom vele, és senkinek nem szólok.'] },
+    { l: 5, q: 'Éppen 20 000 Ft-ot utal a fodrászának. A megerősítő kód mellett ez áll: „Utalás: 200 000 Ft, kedvezményezett: Kovács Bt.” Mi a helyes?',
+      a: ['Nem adom meg a kódot, mert az összeg és a kedvezményezett nem egyezik, és szólok a banknak.',
+          'Megadom, mert éppen utalok, biztosan erről van szó.',
+          'Megadom, és utána megnézem a számlatörténetet.',
+          'Megadom, ha az SMS a bank nevével érkezett.'] },
+    { l: 6, q: 'A közösségi oldalon videót lát: egy ismert műsorvezető „garantált, havi 30%-os hozamú” befektetést ajánl. Mit gondol?',
+      a: ['Valószínűleg hamisított (deepfake) videó; nem fektetek be, és a cég engedélyét a Magyar Nemzeti Bank honlapján ellenőrizném.',
+          'Valódi lehetőség, hiszen egy ismert ember ajánlja.',
+          'Kipróbálom egy kisebb összeggel, hátha működik.',
+          'Megadom az adataimat, hogy visszahívjanak a részletekkel.'] },
+    { l: 6, q: 'Üzenet érkezik egy ismeretlen számról: „Szia Anya, elromlott a telefonom, ez az új számom. Sürgősen ki kell fizetnem egy számlát, utalnál?” Mit tesz?',
+      a: ['Felhívom a gyermekemet a régi, ismert számán, és csak így ellenőrzöm, mielőtt bármit tennék.',
+          'Utalok, hiszen a gyermekem sürgősen kéri.',
+          'Felhívom az új számot, és ha az ő hangját hallom, utalok.',
+          'Visszaírok, és megkérdezem, mennyi pénz kell.'] },
+    { l: 6, q: 'Mire jó a családi jelszó?',
+      a: ['Ha valaki telefonon rokonként pénzt kér, megkérdezem tőle — a csaló nem tudja.',
+          'Ezzel lépek be a netbankba.',
+          'Ezt kell bemondanom, ha a bank hív.',
+          'Közzéteszem a közösségi oldalon, hogy a rokonok is lássák.'] },
+    { l: 7, q: 'Egy kávézóban ül, és sürgősen utalnia kellene. Mi a legbiztonságosabb?',
+      a: ['A saját telefonomon a mobilinternetet használom, nem a kávézó wifijét.',
+          'A kávézó wifijére csatlakozom, ha jelszó kell hozzá.',
+          'Elkérem a pincér telefonját, és azon lépek be.',
+          'A kávézó vendégeknek szánt számítógépén lépek be.'] },
+    { l: 7, q: 'Honnan töltse le a banki alkalmazást?',
+      a: ['A Google Play áruházból vagy az App Store-ból — és megnézem, hogy a fejlesztő valóban a bankom.',
+          'Az SMS-ben kapott linkről, mert az a legfrissebb változat.',
+          'Bármelyik weboldalról, ahol ingyen letölthető.',
+          'Egy e-mail mellékletéből, amelyet a bank nevében kaptam.'] },
+    { l: 7, q: 'A telefonja beállításaiban rendszerfrissítés érhető el. Mit tesz?',
+      a: ['Telepítem, mert a frissítések biztonsági hibákat javítanak.',
+          'Soha nem frissítek, mert a frissítés elronthatja a telefont.',
+          'Csak akkor frissítek, ha már nagyon lassú a telefon.',
+          'Kikapcsolom az automatikus frissítést, hogy ne zavarjon.'] },
+    { l: 8, q: 'Mi segít abban, hogy azonnal észrevegye a gyanús terhelést a számláján?',
+      a: ['Értesítés minden számlamozgásról (SMS-ben vagy a banki alkalmazásban).',
+          'Ha évente egyszer átnézem a számlakivonatot.',
+          'Ha a netbankba soha nem lépek be.',
+          'Ha minden limitet a lehető legmagasabbra állítok.'] },
+    { l: 8, q: 'Miért érdemes napi átutalási és vásárlási limitet beállítani?',
+      a: ['Mert csalás esetén a kisebb limit kisebb lehetséges kárt jelent.',
+          'Mert a limit miatt a bank minden kárt megtérít.',
+          'Mert limit nélkül nem lehet netbankot használni.',
+          'Mert a limit megakadályozza, hogy csalók hívjanak.'] },
+    { l: 8, q: 'Csalás áldozata lett, és már felhívta a bankot. Mit tegyen az üzenetekkel, a hívásnaplóval és a képernyőképekkel?',
+      a: ['Megőrzöm őket, és feljelentést teszek a rendőrségen (112 vagy rendőrkapitányság).',
+          'Törlöm őket, hogy a csalók ne férjenek hozzájuk.',
+          'Elküldöm őket a csalónak, hogy lássa: lebukott.',
+          'Nem foglalkozom velük, a bank úgyis mindent tud.'] }
+  ];
+
+  /* Dátum, időtartam, név */
+  var MONTHS = ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'];
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDay(d) { return d.getFullYear() + '. ' + MONTHS[d.getMonth()] + ' ' + d.getDate() + '.'; }
+  function fmtDate(iso) { var d = new Date(iso); return isNaN(d) ? '–' : fmtDay(d) + ', ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function ymdOf(iso) { var d = new Date(iso); return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
+  function fmtDur(sec) { sec = Math.max(0, Math.round(sec)); var m = Math.floor(sec / 60), s = sec % 60; return (m ? m + ' perc ' : '') + s + ' másodperc'; }
+  function cleanName(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function validName(s) { return s.length >= 5 && s.length <= 80 && /\S\s+\S/.test(s) && /[A-Za-zÀ-ɏ]{2,}/.test(s); }
+  function pctOf(r) { return Math.round(r.score / r.total * 100); }
+  function gradeOf(r) { return r.score === r.total ? 'Kiválóan megfelelt' : 'Megfelelt'; }
+
+  /* Igazolás-azonosító: a névből, a vizsga napjából és az eredményből képzett 40 bites ellenőrzőkód.
+     Kiszűri az elírást és az utólagos átírást; szerver nélkül nem helyettesíti a központi nyilvántartást. */
+  var B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  function normName(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function mix32(str, seed) {
+    var h = seed >>> 0;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
+    return h >>> 0;
+  }
+  function b32x4(n) { var o = ''; for (var i = 3; i >= 0; i--) o += B32[(n >>> (i * 5)) & 31]; return o; }
+  function certCode(name, ymd, score, total) {
+    var base = normName(name) + '|' + ymd + '|' + score + '/' + total + '|biztonsagos-netbank';
+    return 'NB-' + ymd + '-' + b32x4(mix32(base, 0x811c9dc5)) + '-' + b32x4(mix32(base, 0x2f6b1e3d));
+  }
+
+  var examUI = (function () {
+    var decl = store.get('decl', null);
+    if (!(decl && typeof decl.name === 'string' && validName(decl.name) && !isNaN(new Date(decl.at)))) decl = null;
+    function okRec(r) { return !!(r && typeof r.name === 'string' && typeof r.score === 'number' && typeof r.total === 'number' && Array.isArray(r.items) && !isNaN(new Date(r.end))); }
+    var saved = store.get('exam', null) || {};
+    var rec = {
+      n: typeof saved.n === 'number' ? saved.n : 0,
+      last: okRec(saved.last) ? saved.last : null,
+      best: okRec(saved.best) && saved.best.pass ? saved.best : null
+    };
+    var mode = 'intro', cur = null, clockT = null, uid = 0;
+
+    var flowEl = $('#flow');
+    var dForm = $('#decl-form'), dFields = $('#decl-fields'), dName = $('#decl-name'), dList = $('#decl-list'),
+        dErr = $('#decl-error'), dCount = $('#decl-count'), dLock = $('#decl-lock'), dSigned = $('#decl-signed');
+    var eHead = $('#exam-head'), eLock = $('#exam-lock'), eIntro = $('#exam-intro'), eLast = $('#exam-last'), eStart = $('#exam-start'),
+        eForm = $('#exam-form'), eList = $('#exam-list'), eBar = $('#exam-bar'), eMain = $('#exam-bar-main'), eConfirm = $('#exam-confirm'),
+        eStatus = $('#exam-status'), eClock = $('#exam-clock'), eResult = $('#exam-result');
+    var cLead = $('#cert-lead'), cView = $('#cert-view'), cActions = $('#cert-actions');
+
+    function missingLessons() { var m = []; for (var k = 1; k <= TOTAL; k++) if (!done[k]) m.push(k); return m; }
+    function lessonLinks(ls) { return '<ul class="review-links">' + ls.map(function (l) { return '<li><a href="#lecke-' + l + '">' + l + '. lecke</a></li>'; }).join('') + '</ul>'; }
+    function declItems() { return DECL.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join(''); }
+
+    /* ---- Áttekintő lépések ---- */
+    function renderFlow() {
+      var n = doneCount(), L = n === TOTAL, D = !!decl, P = !!rec.best;
+      var steps = [
+        { href: L ? '#tartalom' : '#lecke-' + missingLessons()[0], t: 'Leckék', s: L ? 'Mind a 8 elvégezve' : n + ' / 8 elvégezve', st: L ? 'done' : 'current' },
+        { href: '#nyilatkozat', t: 'Nyilatkozat', s: D ? 'Megtéve' : L ? 'Most következik' : 'A leckék után nyílik meg', st: D ? 'done' : L ? 'current' : 'locked' },
+        { href: '#vizsga', t: 'Vizsga', s: P ? 'Sikeres: ' + rec.best.score + ' / ' + rec.best.total : D ? (rec.last ? 'Legutóbb ' + rec.last.score + ' / ' + rec.last.total + ' — próbálja újra' : 'Most következik') : 'A nyilatkozat után nyílik meg', st: P ? 'done' : D ? 'current' : 'locked' },
+        { href: '#igazolas', t: 'Igazolás', s: P ? 'Elkészült, nyomtatható' : 'A sikeres vizsga után', st: P ? 'done' : 'locked' }
+      ];
+      flowEl.innerHTML = steps.map(function (x, i) {
+        var mark = x.st === 'done' ? icon('i-check') : x.st === 'locked' ? icon('i-lock') : (i + 1);
+        return '<li class="is-' + x.st + '"><a href="' + x.href + '"' + (x.st === 'current' ? ' aria-current="step"' : '') + '>' +
+          '<span class="flow-num" aria-hidden="true">' + mark + '</span><span class="flow-title">' + (i + 1) + '. ' + x.t + '</span>' +
+          '<span class="flow-state">' + (x.st === 'done' ? '✓ ' : x.st === 'locked' ? '<span class="sr-only">Zárolva: </span>' : '') + x.s + '</span></a></li>';
+      }).join('');
+    }
+
+    /* ---- Nyilatkozat ---- */
+    dList.innerHTML = DECL.map(function (t, i) {
+      return '<li><label class="check"><input type="checkbox" value="' + i + '"><span>' + esc(t) + '</span></label></li>';
+    }).join('');
+    var boxes = $$('input', dList);
+    function declCount() {
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      boxes.forEach(function (b) { b.closest('.check').classList.toggle('on', b.checked); if (b.checked) b.closest('.check').classList.remove('invalid'); });
+      dCount.textContent = 'Elfogadva: ' + n + ' / ' + boxes.length;
+      return n;
+    }
+    dList.addEventListener('change', declCount);
+    dName.addEventListener('input', function () { if (validName(cleanName(dName.value))) dName.removeAttribute('aria-invalid'); });
+    function renderDecl() {
+      var lessonsOk = doneCount() === TOTAL;
+      dForm.hidden = !!decl;
+      dSigned.hidden = !decl;
+      if (decl) {
+        dSigned.innerHTML =
+          '<div class="signed-ico" aria-hidden="true">' + icon('i-check') + '</div>' +
+          '<div>' +
+            '<h3 id="decl-signed-h" tabindex="-1">Nyilatkozatát megtette</h3>' +
+            '<p><strong>' + esc(decl.name) + '</strong><br>Kelt: ' + fmtDate(decl.at) + '</p>' +
+            '<details><summary>A nyilatkozat szövege</summary><p style="margin:.5rem 0 0">Alulírott kijelentem, hogy:</p><ol>' + declItems() + '</ol></details>' +
+            '<div class="btn-row">' +
+              '<a class="btn btn-primary" href="#vizsga">Tovább a vizsgához ' + icon('i-arrow') + '</a>' +
+              '<button type="button" class="btn btn-secondary" id="decl-redo"' + (mode === 'running' ? ' disabled title="Vizsga közben nem módosítható"' : '') + '>' + icon('i-pen') + 'Nyilatkozat módosítása</button>' +
+            '</div>' +
+          '</div>';
+        return;
+      }
+      dFields.disabled = !lessonsOk;
+      dLock.hidden = lessonsOk;
+      dLock.innerHTML = lessonsOk ? '' : icon('i-lock') +
+        '<div><p><strong>A nyilatkozat még zárolva van.</strong> Előbb végezze el mind a 8 leckét: mindegyik végén kattintson a „Megértettem, tovább” gombra. Hátravan:</p>' + lessonLinks(missingLessons()) + '</div>';
+    }
+    dForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (doneCount() !== TOTAL || decl) return;
+      var name = cleanName(dName.value), unchecked = boxes.filter(function (b) { return !b.checked; }), msgs = [];
+      var nameOk = validName(name);
+      if (!nameOk) msgs.push('Írja be a teljes nevét (vezeték- és keresztnevét).');
+      if (unchecked.length) msgs.push('Még ' + unchecked.length + ' pontot nem fogadott el. A vizsgához mindegyik pont elfogadása kötelező.');
+      boxes.forEach(function (b) { b.closest('.check').classList.toggle('invalid', !b.checked); });
+      if (msgs.length) {
+        if (nameOk) dName.removeAttribute('aria-invalid'); else dName.setAttribute('aria-invalid', 'true');
+        dErr.textContent = msgs.join(' ');
+        dErr.hidden = false;
+        (nameOk ? unchecked[0] : dName).focus();
+        return;
+      }
+      dErr.hidden = true;
+      decl = { v: DECL_V, name: name, at: new Date().toISOString() };
+      store.set('decl', decl);
+      refresh();
+      $('#decl-signed-h').focus();
+      toast('Nyilatkozatát rögzítettük. Indulhat a vizsga!');
+    });
+    dSigned.addEventListener('click', function (e) {
+      if (!e.target.closest('#decl-redo') || mode === 'running' || !decl) return;
+      dName.value = decl.name;
+      boxes.forEach(function (b) { b.checked = false; b.closest('.check').classList.remove('invalid'); });
+      declCount();
+      decl = null;
+      store.del('decl');
+      if (mode === 'result') mode = 'intro';
+      refresh();
+      dName.focus();
+      toast(rec.best ? 'Tegye meg újra a nyilatkozatot. A már kiállított igazolása megmarad.' : 'Tegye meg újra a nyilatkozatot.');
+    });
+
+    /* ---- Vizsga ---- */
+    function qHTML(p, qi) {
+      return '<li class="q" id="eq-' + qi + '"><fieldset>' +
+        '<legend><span class="q-num" aria-hidden="true">' + (qi + 1) + '</span><span><span class="sr-only">' + (qi + 1) + '. kérdés: </span>' + esc(p.q) + '</span></legend>' +
+        '<div class="opts">' + p.opts.map(function (o, oi) {
+          return '<label class="opt"><input type="radio" name="e' + qi + '" value="' + oi + '">' +
+            '<span class="opt-letter" aria-hidden="true">' + 'ABCD'[oi] + '</span><span class="opt-text">' + esc(o.t) + '</span><span class="opt-mark"></span></label>';
+        }).join('') + '</div><div class="q-feedback" hidden></div></fieldset></li>';
+    }
+    function examAnswers() {
+      return cur.items.map(function (_, i) { var c = eForm.querySelector('input[name="e' + i + '"]:checked'); return c ? +c.value : null; });
+    }
+    function updateExamStatus() {
+      var n = examAnswers().filter(function (x) { return x !== null; }).length;
+      eStatus.classList.remove('warn');
+      eStatus.textContent = 'Megválaszolva: ' + n + ' / ' + cur.items.length;
+    }
+    function tick() { var s = Math.floor((Date.now() - cur.t0) / 1000); eClock.textContent = pad2(Math.floor(s / 60)) + ':' + pad2(s % 60); }
+    function stopClock() { if (clockT) clearInterval(clockT); clockT = null; }
+    function startExam() {
+      if (!decl || mode === 'running') return;
+      var items = [];
+      for (var l = 1; l <= TOTAL; l++) {
+        var pool = EXAM.filter(function (q) { return q.l === l; });
+        var q = pool[Math.floor(Math.random() * pool.length)];
+        items.push({ l: l, q: q.q, opts: shuffle(q.a.map(function (t, i) { return { t: t, ok: i === 0 }; })) });
+      }
+      cur = { items: items, n: rec.n + 1, start: new Date().toISOString(), t0: Date.now() };
+      mode = 'running';
+      eForm.classList.remove('evaluated');
+      eList.innerHTML = items.map(qHTML).join('');
+      eResult.innerHTML = '';
+      eBar.hidden = false;
+      eMain.hidden = false;
+      eConfirm.hidden = true;
+      updateExamStatus();
+      tick();
+      stopClock();
+      clockT = setInterval(tick, 1000);
+      refresh();
+      goTo($('#vizsga'));
+    }
+    eList.addEventListener('change', function (e) {
+      if (e.target.type !== 'radio' || mode !== 'running') return;
+      var li = e.target.closest('.q');
+      li.classList.remove('missing');
+      $$('.opt', li).forEach(function (o) { o.classList.toggle('selected', o.querySelector('input').checked); });
+      eConfirm.hidden = true;
+      eMain.hidden = false;
+      updateExamStatus();
+    });
+    eForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (mode !== 'running') return;
+      var miss = [];
+      examAnswers().forEach(function (x, i) { if (x === null) miss.push(i); });
+      if (miss.length) {
+        eStatus.classList.add('warn');
+        eStatus.textContent = 'Még ' + miss.length + ' kérdés megválaszolatlan. Kérjük, válaszoljon mindegyikre!';
+        miss.forEach(function (i) { $('#eq-' + i).classList.add('missing'); });
+        var first = $('#eq-' + miss[0]);
+        first.scrollIntoView({ behavior: smooth(), block: 'center' });
+        first.querySelector('input').focus({ preventScroll: true });
+        return;
+      }
+      eMain.hidden = true;
+      eConfirm.hidden = false;
+      $('#exam-yes').focus({ preventScroll: true });
+    });
+    $('#exam-no').addEventListener('click', function () {
+      eConfirm.hidden = true;
+      eMain.hidden = false;
+      $('#exam-submit').focus({ preventScroll: true });
+    });
+    $('#exam-yes').addEventListener('click', function () {
+      if (mode !== 'running') return;
+      var a = examAnswers();
+      if (a.some(function (x) { return x === null; })) return;
+      stopClock();
+      var end = new Date();
+      var items = cur.items.map(function (p, i) { var o = p.opts[a[i]]; return { l: p.l, q: p.q, a: o.t, ok: o.ok }; });
+      var score = items.filter(function (x) { return x.ok; }).length;
+      var r = { n: cur.n, name: decl.name, declAt: decl.at, start: cur.start, end: end.toISOString(), dur: Math.round((end - cur.t0) / 1000),
+                score: score, total: items.length, pass: score >= EXAM_PASS, items: items };
+      if (r.pass) r.id = certCode(r.name, ymdOf(r.end), r.score, r.total);
+      rec.n = r.n;
+      rec.last = r;
+      if (r.pass && (!rec.best || r.score >= rec.best.score)) rec.best = r;
+      store.set('exam', rec);
+
+      eForm.classList.add('evaluated');
+      cur.items.forEach(function (p, qi) {
+        var li = $('#eq-' + qi), ok = p.opts[a[qi]].ok;
+        $$('.opt', li).forEach(function (o, oi) {
+          o.querySelector('input').disabled = true;
+          o.classList.remove('selected');
+          if (oi === a[qi]) {
+            o.classList.add(ok ? 'is-correct' : 'is-wrong');
+            o.querySelector('.opt-mark').textContent = ok ? '✓ Helyes' : '✕ Hibás';
+          }
+        });
+        li.classList.add(ok ? 'q-right' : 'q-wrong');
+        var fb = $('.q-feedback', li);
+        fb.className = 'q-feedback ' + (ok ? 'ok' : 'bad');
+        fb.innerHTML = ok ? '<strong>Helyes válasz.</strong>'
+          : '<strong>Ez nem a helyes válasz.</strong> Nézze át újra ezt a leckét: <a href="#lecke-' + p.l + '">' + p.l + '. lecke</a>';
+        fb.hidden = false;
+      });
+      eBar.hidden = true;
+      cur = null;
+      mode = 'result';
+      showResult(r);
+      refresh();
+      toast(r.pass ? 'Sikeres vizsga! Elkészült a teljesítési igazolása.' : 'Eredménye: ' + r.score + ' / ' + r.total + '. Nézze át a megjelölt leckéket, és próbálja újra!');
+    });
+    function showResult(r) {
+      var pct = pctOf(r), tone = r.pass ? 'ok' : (pct >= 50 ? 'warn' : 'bad'), C = 2 * Math.PI * 60;
+      var wrong = r.items.filter(function (x) { return !x.ok; }).map(function (x) { return x.l; });
+      eResult.className = 'quiz-result ' + tone;
+      eResult.innerHTML =
+        '<div class="result-top">' +
+          '<div class="ring-wrap"><svg class="ring" viewBox="0 0 140 140" aria-hidden="true"><circle class="ring-bg" cx="70" cy="70" r="60"/>' +
+          '<circle class="ring-fg" cx="70" cy="70" r="60" transform="rotate(-90 70 70)" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + C.toFixed(2) + '"/></svg>' +
+          '<div class="ring-label"><strong>' + r.score + ' / ' + r.total + '</strong><span>' + pct + '%</span></div></div>' +
+          '<div class="result-text">' +
+            '<span class="pass ' + (r.pass ? 'yes' : 'no') + '">' + (r.pass ? icon('i-check') + 'Sikeres vizsga' : 'Sikertelen vizsga — legalább ' + EXAM_PASS + ' helyes válasz kell') + '</span>' +
+            (r.pass
+              ? '<h3>Gratulálunk!</h3><p>Ön sikeresen letette a vizsgát. Elkészült a teljesítési igazolása: alább megtekintheti, kinyomtathatja, vagy PDF-ként elmentheti.</p>'
+              : '<h3>Most nem sikerült — de semmi baj!</h3><p>Nézze át az alább megjelölt leckéket, majd próbálja újra. Az új vizsgán más kérdéseket kap.</p>') +
+            '<p class="result-meta">' + r.n + '. kísérlet · beadva: ' + fmtDate(r.end) + ' · időtartam: ' + fmtDur(r.dur) + '</p>' +
+            (wrong.length ? '<p style="margin-top:.8rem"><strong>Érdemes átismételni:</strong></p>' + lessonLinks(wrong) : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="btn-row" style="margin-top:1.4rem">' +
+          (r.pass ? '<a class="btn btn-primary" href="#igazolas">' + icon('i-award') + 'Igazolás megtekintése</a>' : '<button type="button" class="btn btn-primary" data-exam-new>' + icon('i-refresh') + 'Új vizsga</button>') +
+          '<button type="button" class="btn btn-secondary" data-print-sheet="last">' + icon('i-print') + 'Eredménylap nyomtatása</button>' +
+          (r.pass ? '<button type="button" class="btn btn-secondary" data-exam-new>' + icon('i-refresh') + 'Újra vizsgázom</button>' : '') +
+        '</div>';
+      eResult.hidden = false;
+      var fg = $('.ring-fg', eResult);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { fg.setAttribute('stroke-dashoffset', (C * (1 - r.score / r.total)).toFixed(2)); }); });
+      eResult.scrollIntoView({ behavior: smooth(), block: 'start' });
+      eResult.focus({ preventScroll: true });
+    }
+    function renderExam() {
+      var locked = !decl && mode !== 'running';
+      if (locked && mode === 'result') mode = 'intro';
+      eLock.hidden = !locked;
+      eLock.innerHTML = !locked ? '' : icon('i-lock') + '<div><p><strong>A vizsga még zárolva van.</strong> ' +
+        (doneCount() < TOTAL ? 'Előbb végezze el mind a 8 leckét, majd tegye meg a nyilatkozatot.' : 'Előbb tegye meg a nyilatkozatot.') +
+        '</p><p><a href="#nyilatkozat">Ugrás a nyilatkozathoz</a></p></div>';
+      eIntro.hidden = locked || mode !== 'intro';
+      eForm.hidden = locked || mode === 'intro';
+      eResult.hidden = locked || mode !== 'result';
+      eHead.innerHTML = mode === 'running'
+        ? '<span class="pill">' + icon('i-exam') + cur.n + '. kísérlet</span><span class="pill">' + icon('i-user') + esc(decl.name) + '</span>'
+        : '';
+      if (!eIntro.hidden) {
+        eStart.querySelector('span').textContent = rec.n ? 'Új vizsga indítása' : 'Vizsga indítása';
+        var r = rec.last;
+        eLast.hidden = !r;
+        eLast.innerHTML = !r ? '' : '<div class="last-attempt ' + (r.pass ? 'ok' : 'bad') + '"><p><strong>Legutóbbi vizsgája</strong> (' + r.n + '. kísérlet, ' + fmtDate(r.end) + '): ' +
+          r.score + ' / ' + r.total + ' (' + pctOf(r) + '%) — ' + (r.pass ? 'megfelelt.' : 'nem felelt meg.') + '</p>' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-print-sheet="last">' + icon('i-print') + 'Eredménylap nyomtatása</button></div>';
+      }
+    }
+    eStart.addEventListener('click', startExam);
+
+    /* ---- Igazolás és eredménylap ---- */
+    function sealSVG() {
+      var id = 'seal-arc-' + (++uid);
+      return '<svg class="cert-seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+        '<defs><path id="' + id + '" d="M16 60a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>' +
+        '<circle cx="60" cy="60" r="58" fill="#fff" stroke="#a8842c" stroke-width="2"/>' +
+        '<circle cx="60" cy="60" r="53" fill="none" stroke="#a8842c" stroke-width="1" stroke-dasharray="1.5 2.5"/>' +
+        '<text font-family="Georgia, serif" font-size="8.6" font-weight="700" fill="#0d2461"><textPath href="#' + id + '" textLength="268" lengthAdjust="spacing">BIZTONSÁGOSAN A NETBANKBAN • TELJESÍTVE •</textPath></text>' +
+        '<circle cx="60" cy="60" r="35" fill="#0d2461"/>' +
+        '<circle cx="60" cy="60" r="31" fill="none" stroke="#a8842c" stroke-width="1"/>' +
+        '<path d="M60 39.5l14 5.2v10.5c0 9.3-6.2 15.6-14 18.6-7.8-3-14-9.3-14-18.6V44.7z" fill="#fff"/>' +
+        '<path d="M53.4 56.6l4.6 4.6 9-9.5" fill="none" stroke="#0d2461" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>';
+    }
+    function certHTML(r) {
+      var sample = !r;
+      return '<article class="cert' + (sample ? ' is-sample' : '') + '" aria-label="' + (sample ? 'Az igazolás mintája' : 'Teljesítési igazolás') + '">' +
+        '<div class="cert-frame"><div class="cert-inner">' +
+          sealSVG() +
+          '<p class="cert-kicker">Biztonságosan a netbankban · interaktív tudatosító képzés</p>' +
+          '<h3 class="cert-title">Teljesítési igazolás</h3>' +
+          '<div class="cert-rule" aria-hidden="true"><span></span></div>' +
+          '<p class="cert-lead">Ez az igazolás tanúsítja, hogy</p>' +
+          '<p class="cert-name' + (!sample && r.name.length > 32 ? ' is-long' : '') + '">' + (sample ? '(az Ön neve)' : esc(r.name)) + '</p>' +
+          '<p class="cert-text">a „Biztonságosan a netbankban” interaktív tudatosító képzés mind a 8 leckéjét elvégezte, nyilatkozott a biztonságos netbank-használat szabályainak megismeréséről és betartásáról, majd a vizsgát sikeresen letette.</p>' +
+          '<dl class="cert-facts">' +
+            '<div><dt>Vizsgaeredmény</dt><dd>' + (sample ? '– / 8' : r.score + ' / ' + r.total + ' (' + pctOf(r) + '%)') + '</dd></div>' +
+            '<div><dt>Minősítés</dt><dd>' + (sample ? '–' : gradeOf(r)) + '</dd></div>' +
+            '<div><dt>A vizsga időpontja</dt><dd>' + (sample ? '–' : fmtDate(r.end)) + '</dd></div>' +
+          '</dl>' +
+          '<div class="cert-topics"><p class="cert-topics-h">A képzés témakörei</p><ol>' +
+            LESSON_TITLES.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol></div>' +
+          '<div class="cert-foot">' +
+            '<div class="cert-id"><span>Azonosító</span><strong>' + (sample ? 'NB-ÉÉÉÉHHNN-XXXX-XXXX' : r.id) + '</strong>' +
+              '<small>Nyilatkozat kelte: ' + (sample ? '–' : fmtDate(r.declAt)) + '</small></div>' +
+            '<div class="cert-sign"><span></span>A résztvevő aláírása</div>' +
+          '</div>' +
+          '<p class="cert-note">Az azonosító a névből, a vizsga napjából és az eredményből képzett ellenőrzőkód. Az adatok egyezése a képzés oldalán, az „Igazolás ellenőrzése” résznél ellenőrizhető.</p>' +
+        '</div></div></article>';
+    }
+    function sheetHTML(r) {
+      function row(k, v, wide) { return '<dt>' + k + '</dt><dd' + (wide ? ' class="wide"' : '') + '>' + v + '</dd>'; }
+      return '<section class="sheet">' +
+        '<header class="sheet-head"><div><p class="sheet-kicker">Biztonságosan a netbankban · interaktív tudatosító képzés</p><h1>Vizsga-eredménylap</h1></div>' +
+          '<div class="sheet-verdict ' + (r.pass ? 'ok' : 'bad') + '">' + (r.pass ? 'MEGFELELT' : 'NEM FELELT MEG') + '</div></header>' +
+        '<dl class="sheet-meta">' +
+          row('Vizsgázó', '<strong>' + esc(r.name) + '</strong>', true) +
+          row('Vizsga kezdete', fmtDate(r.start)) + row('Beadva', fmtDate(r.end)) +
+          row('Eredmény', '<strong>' + r.score + ' / ' + r.total + ' (' + pctOf(r) + '%)</strong>') + row('Időtartam', fmtDur(r.dur)) +
+          row('Minősítés', r.pass ? gradeOf(r) : 'Nem felelt meg') + row('Sikerhez kell', 'legalább ' + EXAM_PASS + ' / ' + r.total) +
+          row('Kísérlet', r.n + '.') + (r.pass ? row('Azonosító', r.id) : '<dt></dt><dd></dd>') +
+        '</dl>' +
+        '<table class="sheet-table"><thead><tr><th>#</th><th>Témakör, kérdés és a vizsgázó válasza</th><th>Értékelés</th></tr></thead><tbody>' +
+          r.items.map(function (it, i) {
+            return '<tr><td>' + (i + 1) + '.</td><td><p class="st">' + esc(LESSON_TITLES[it.l - 1]) + '</p><p>' + esc(it.q) + '</p><p class="sa">Válasz: ' + esc(it.a) + '</p></td>' +
+              '<td class="' + (it.ok ? 'ok' : 'bad') + '">' + (it.ok ? '✓ Helyes' : '✕ Hibás') + '</td></tr>';
+          }).join('') +
+        '</tbody></table>' +
+        '<div class="sheet-decl"><h2>Nyilatkozat</h2><p>Kelt: ' + fmtDate(r.declAt) + '. A vizsgázó a vizsga előtt kijelentette, hogy:</p><ol>' + declItems() + '</ol></div>' +
+        '<div class="sheet-sign"><div>A vizsgázó aláírása</div><div>Dátum</div></div>' +
+        '<p class="sheet-foot">Az eredménylap a képzés oldalán, a vizsgázó böngészőjében készült (' + fmtDate(new Date().toISOString()) + '). Az adatokat az oldal sehová nem küldi el.</p>' +
+      '</section>';
+    }
+    function renderCert() {
+      var b = rec.best;
+      cView.innerHTML = certHTML(b);
+      cActions.hidden = !b;
+      cLead.innerHTML = b
+        ? 'Gratulálunk! Ez az igazolás bizonyítja, hogy Ön elvégezte a képzést. Nyomtassa ki, vagy mentse el PDF-ként, és adja át (küldje el) annak, aki kéri.'
+        : '<strong>Az igazolás a sikeres vizsga után készül el.</strong> Alább egy mintát lát arról, hogyan fog kinézni.';
+    }
+    doc.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-print-cert], [data-print-sheet], [data-exam-new]');
+      if (!t) return;
+      if (t.hasAttribute('data-exam-new')) { mode = 'intro'; if (decl) startExam(); else refresh(); return; }
+      if (t.hasAttribute('data-print-cert')) {
+        if (!rec.best) return;
+        printOnly(certHTML(rec.best) + (t.getAttribute('data-print-cert') === 'all' ? sheetHTML(rec.best) : ''), 'Teljesítési igazolás – ' + rec.best.name);
+        return;
+      }
+      var r = t.getAttribute('data-print-sheet') === 'best' ? rec.best : rec.last;
+      if (r) printOnly(sheetHTML(r), 'Vizsga-eredménylap – ' + r.name);
+    });
+
+    /* ---- Igazolás ellenőrzése ---- */
+    $('#verify-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var out = $('#verify-out');
+      var name = cleanName($('#v-name').value), score = $('#v-score').value;
+      var raw = $('#v-id').value.toUpperCase().replace(/[\s‐-―-]+/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
+      var m = raw.match(/^NB(\d{4})(\d{2})(\d{2})([0-9A-Z]{4})([0-9A-Z]{4})$/);
+      var mo = m ? +m[2] : 0, dd = m ? +m[3] : 0;
+      out.hidden = false;
+      if (!name || !score || !m || mo < 1 || mo > 12 || dd < 1 || dd > 31) {
+        out.className = 'feedback warn';
+        out.textContent = 'Kérjük, adja meg a nevet, az eredményt és a teljes azonosítót (például: NB-20261203-ABCD-1234).';
+        return;
+      }
+      var ymd = m[1] + m[2] + m[3];
+      var ok = certCode(name, ymd, +score, TOTAL) === 'NB-' + ymd + '-' + m[4] + '-' + m[5];
+      var day = m[1] + '. ' + MONTHS[mo - 1] + ' ' + dd + '.';
+      out.className = 'feedback ' + (ok ? 'ok' : 'bad');
+      out.innerHTML = ok
+        ? '<strong>✓ Az adatok egyeznek.</strong> Az azonosító ' + esc(name) + ' ' + day + ' napján letett, ' + score + ' / 8 eredményű sikeres vizsgájához tartozik.'
+        : '<strong>✕ Az adatok nem egyeznek az azonosítóval.</strong> Ellenőrizze, nincs-e elírás a névben, az eredményben vagy az azonosítóban. Ha minden pontosan egyezik az igazolással, akkor az igazolást valószínűleg utólag módosították.';
+    });
+
+    /* ---- Tartalomjegyzék-állapot és frissítés ---- */
+    function renderToc() {
+      var s = $('#toc-exam-status');
+      s.textContent = rec.best ? '✓ Sikeres vizsga: ' + rec.best.score + ' / ' + rec.best.total
+        : decl ? 'Vizsga hátravan' : doneCount() === TOTAL ? 'Nyilatkozat hátravan' : 'A leckék után';
+      s.closest('a').classList.toggle('is-done', !!rec.best);
+    }
+    function refresh() { renderFlow(); renderDecl(); renderExam(); renderCert(); renderToc(); }
+
+    window.addEventListener('beforeunload', function (e) {
+      if (mode === 'running') { e.preventDefault(); e.returnValue = ''; }
+    });
+
+    declCount();
+    afterProgress = refresh;
+    refresh();
+
+    return {
+      reset: function () {
+        stopClock();
+        decl = null;
+        rec = { n: 0, last: null, best: null };
+        cur = null;
+        mode = 'intro';
+        dName.value = '';
+        dName.removeAttribute('aria-invalid');
+        dErr.hidden = true;
+        boxes.forEach(function (b) { b.checked = false; b.closest('.check').classList.remove('invalid'); });
+        declCount();
+        eList.innerHTML = '';
+        eResult.innerHTML = '';
+        refresh();
+      }
+    };
   })();
 
   /* ---------- Technológiai leírás (rejtett párbeszédablak) ---------- */
@@ -2370,14 +3335,16 @@ Kérem a tartalomra, kinézetre és működésre is tökéletes, igényes html f
         if (t) t.scrollIntoView({ behavior: smooth(), block: 'start' });
       });
     });
-    $('#copy-prompt').addEventListener('click', function () {
-      var text = $('#prompt-text').textContent;
-      var okMsg = function () { toast('A prompt a vágólapra került.'); };
-      var fail = function () { toast('A másolás nem sikerült — jelölje ki a szöveget kézzel.'); };
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(okMsg, fail);
-        else fail();
-      } catch (err) { fail(); }
+    $$('[data-copy]', dlg).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var text = $('#' + b.getAttribute('data-copy')).textContent;
+        var okMsg = function () { toast('A prompt a vágólapra került.'); };
+        var fail = function () { toast('A másolás nem sikerült — jelölje ki a szöveget kézzel.'); };
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(okMsg, fail);
+          else fail();
+        } catch (err) { fail(); }
+      });
     });
     if (location.hash === '#technologia') open();
   })();
@@ -2388,7 +3355,7 @@ Kérem a tartalomra, kinézetre és működésre is tökéletes, igényes html f
     b.addEventListener('click', function () {
       if (!armed) {
         armed = true;
-        b.querySelector('span').textContent = 'Biztosan? Kattintson újra';
+        b.querySelector('span').textContent = 'Biztosan? Az igazolás is törlődik — kattintson újra';
         t = setTimeout(function () { armed = false; b.querySelector('span').textContent = 'Haladás törlése'; }, 4000);
         return;
       }
@@ -2396,23 +3363,27 @@ Kérem a tartalomra, kinézetre és működésre is tökéletes, igényes html f
       armed = false;
       b.querySelector('span').textContent = 'Haladás törlése';
       done = {};
-      ['done', 'checks', 'quiz-best'].forEach(store.del);
-      renderProgress();
       $$('#checklist input').forEach(function (x) { x.checked = false; x.dispatchEvent(new Event('change')); });
+      ['done', 'checks', 'quiz-best', 'decl', 'exam'].forEach(store.del);
+      examUI.reset();
+      renderProgress();
       renderBest();
-      toast('A haladását töröltük ezen a gépen.');
+      toast('A haladását, a nyilatkozatát és a vizsgaeredményeit töröltük ezen a gépen.');
     });
   })();
 
   /* ---------- Vissza a tetejére ---------- */
   (function toTop() {
     var btn = $('#to-top');
-    var quizBar = $('#quiz-bar');
+    var bars = [$('#quiz-bar'), $('#exam-bar')];
     var ticking = false;
     function onScroll() {
       btn.classList.toggle('show', window.scrollY > 900);
-      var r = quizBar.getBoundingClientRect();
-      doc.body.classList.toggle('quiz-in-view', !quizBar.hidden && r.top < window.innerHeight && r.bottom > 0);
+      doc.body.classList.toggle('quiz-in-view', bars.some(function (bar) {
+        if (bar.hidden || !bar.offsetParent) return false;
+        var r = bar.getBoundingClientRect();
+        return r.top < window.innerHeight && r.bottom > 0;
+      }));
       ticking = false;
     }
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
